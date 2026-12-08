@@ -239,9 +239,10 @@ function dayView(k,title){
   let body='';
   if(!inSeason(k)){body=`<p class="note">Fuori stagione: i turni vanno dal ${short(FIRST)} 2026 al ${short(LAST)} 2027.</p>`}
   else{
-    const bn=ZC[fromKey(k).getDay()]||[];
+    const bn=ZC[fromKey(next).getDay()]||[];
+    const when=(k===todayK()?'domani':'il giorno dopo')+', '+WDL[fromKey(next).getDay()];
     body=`<p class="note">${esc(source(k))}</p>
-    <div class="bd"><span class="l">Raccolta rifiuti:</span>${bn.length?bn.map(b=>`<span class="bin ${BIN[b][0]}">${b}</span><span class="l">${BIN[b][1]}</span>`).join(''):'<span class="l">nessuna</span>'}</div>`
+    <div class="bd"><span class="l">Raccolta rifiuti <b>${when}</b>:</span>${bn.length?bn.map(b=>`<span class="bin ${BIN[b][0]}">${b}</span><span class="l">${BIN[b][1]}</span>`).join(''):'<span class="l">nessuna</span>'}</div>`
     +sec('m','Mattina',`${g.m.length} persone`,g.m)+sec('p','Pomeriggio',`${g.p.length} persone`,g.p)+sec('g','Giornata intera',`${g.g.length} persone`,g.g)+sec('x','Altro','',g.x)
     +(g.r.length?`<section class="grp r"><h3>Riposo<small>${g.r.length} persone</small></h3><div class="rest">${g.r.map(([p])=>name(p)).join('')}</div></section>`:'')
     +(g.n.length?`<p class="note">Senza turno sul foglio: ${g.n.map(p=>esc(p.name)).join(', ')}.</p>`:'');

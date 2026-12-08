@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rota Faloria</title>
+<title>Turni Faloria</title>
 <meta name="claude:search" content="Pagina per telefono con i turni di lavoro della funivia per la stagione invernale 2026/27. Si apre su Oggi, Domani, ricerca di una data, turni personali di tutta la stagione, rubrica con click to WhatsApp e raccolta rifiuti della settimana. Turni, ruoli e tipi di rifiuto hanno ciascuno il proprio colore.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -194,7 +194,7 @@ const FRANCO_TEL=D.ft;
 const ME_KEY='rf_me';
 const meId=()=>{const v=get(ME_KEY);return v&&P.some(p=>p.id===v)?v:null};
 const isMe=p=>p.id===meId();
-const sugg=pg=>`<a class="sugg" href="https://wa.me/${FRANCO_TEL}?text=${encodeURIComponent('Ciao Franco, ho un suggerimento per la pagina «'+pg+'» della Rota Faloria: ')}">Suggerisci un cambiamento</a>`;
+const sugg=pg=>`<a class="sugg" href="https://wa.me/${FRANCO_TEL}?text=${encodeURIComponent('Ciao Franco, ho un suggerimento per la pagina «'+pg+'» dei Turni Faloria: ')}">Suggerisci un cambiamento</a>`;
 const inSeason=k=>k>=FIRST&&k<=LAST;
 const val=(p,k)=>p.s[IDX[k]];
 const chipCls=c=>STD[c]?c:'X';
@@ -222,10 +222,10 @@ function homeCard(label,k){
 function home(){
   const t=todayK(),tm=addDays(t,1);
   document.body.classList.add('is-home');state.person=null;
-  $('#view').innerHTML=`<div class="hm"><h1>Rota Funivia<br>Faloria 2026/27</h1>
+  $('#view').innerHTML=`<div class="hm"><h1>Turni Funivia<br>Faloria 2026/27</h1>
   <div class="tiles">${homeCard('Oggi',t)}${homeCard('Domani',tm)}</div>
   <a class="wide" href="#data"><span class="k">Cerca data</span><span class="k" aria-hidden="true">&#8250;</span></a>
-  <a class="mine" href="${meId()?'#rota':'#personale'}"><span class="k">La mia rota<br>personale</span></a>
+  <a class="mine" href="${meId()?'#turni':'#personale'}"><span class="k">I miei turni<br>personali</span></a>
   <div class="tiles">
    <a class="tile ctr" href="#contatti" aria-label="Contatti del personale"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8l8 2 4 12-6 4c3 7 8 12 15 15l4-6 12 4 2 8c0 4-4 7-8 7C30 54 10 34 10 15c0-4 3-7 7-7z"/></svg><span class="lab">Contatti</span></a>
    <a class="tile ctr" href="#spazzature" aria-label="Raccolta spazzature"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18h40M26 18v-6h12v6M16 18l3 36h26l3-36M27 27v18M37 27v18"/></svg><span class="lab">Spazzature</span></a>
@@ -264,7 +264,7 @@ function find(){
   };
 }
 function personalMenu(){
-  $('#view').innerHTML=bar('La mia rota')+Object.keys(ROLES).map(r=>`<section class="rl"><h3 class="rc-${r}">${ROLES[r]}</h3><div class="pick">${P.filter(p=>p.role===r).map(p=>`<button type="button" class="pk${isMe(p)?' me':''}" data-pid="${p.id}"><span class="nm rc-${r}${isMe(p)?' me':''}"><span>${esc(p.name)}</span></span><span class="go2" aria-hidden="true">&#8250;</span></button>`).join('')}</div></section>`).join('')+sugg('La mia rota');
+  $('#view').innerHTML=bar('I miei turni')+Object.keys(ROLES).map(r=>`<section class="rl"><h3 class="rc-${r}">${ROLES[r]}</h3><div class="pick">${P.filter(p=>p.role===r).map(p=>`<button type="button" class="pk${isMe(p)?' me':''}" data-pid="${p.id}"><span class="nm rc-${r}${isMe(p)?' me':''}"><span>${esc(p.name)}</span></span><span class="go2" aria-hidden="true">&#8250;</span></button>`).join('')}</div></section>`).join('')+sugg('I miei turni');
 }
 function personalView(){
   const p=P.find(x=>x.id===(state.person||meId()));
@@ -274,7 +274,7 @@ function personalView(){
     pass=`<div class="pass"><div class="lab">${isT?'Oggi lavori':(from===FIRST&&t<FIRST?'Primo giorno di lavoro':'Prossimo turno')}</div><div class="code">${esc(v[0])}</div><div><div class="when">${long(k)}</div><div class="hrs">${v[0] in STD?(v[3]||STD[v[0]][0]):esc(OTH[v[0]]||v[0])}</div><div>${esc(v[0] in STD?STD[v[0]][1]:(OTH[v[0]]||''))}${v[1]?' · '+fh(v[1])+' h':''}</div></div><div class="after">Poi: ${after.join(' · ')||'nessun altro turno'}</div></div>`}
   const ms=[...new Set(DAYS.map(d=>d.slice(0,7)))];
   const cur=t.slice(0,7);let mk=ms.includes(cur)?cur:ms[0];
-  $('#view').innerHTML=bar('La mia rota','#personale','Cambia')+`<div class="nm rc-${p.role}" style="margin-top:8px;font-size:21px"><span>${esc(p.name)}</span> <span style="color:var(--mut);font-weight:500;font-size:15px">\u00b7 ${ROLES[p.role]}</span></div>${pass}<div class="tabs" id="tabs" role="toolbar" aria-label="Mese">${ms.map(m=>{const mo=+m.split('-')[1];return `<button type="button" data-k="${m}" aria-pressed="false">${MON[mo-1][0].toUpperCase()+MON[mo-1].slice(1)}</button>`}).join('')}</div><div class="sum" id="sum"></div><ol id="list"></ol><p class="note" style="margin-top:12px">${esc(source(from))} Dopo il 12 gennaio i turni vengono ancora dal foglio del 24 novembre. In caso di dubbio vale il foglio originale.</p>`+sugg('Rota di '+p.name);
+  $('#view').innerHTML=bar('I miei turni','#personale','Cambia')+`<div class="nm rc-${p.role}" style="margin-top:8px;font-size:21px"><span>${esc(p.name)}</span> <span style="color:var(--mut);font-weight:500;font-size:15px">\u00b7 ${ROLES[p.role]}</span></div>${pass}<div class="tabs" id="tabs" role="toolbar" aria-label="Mese">${ms.map(m=>{const mo=+m.split('-')[1];return `<button type="button" data-k="${m}" aria-pressed="false">${MON[mo-1][0].toUpperCase()+MON[mo-1].slice(1)}</button>`}).join('')}</div><div class="sum" id="sum"></div><ol id="list"></ol><p class="note" style="margin-top:12px">${esc(source(from))} Dopo il 12 gennaio i turni vengono ancora dal foglio del 24 novembre. In caso di dubbio vale il foglio originale.</p>`+sugg('Turni di '+p.name);
   const show=m=>{
     document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===m));
     const ds=DAYS.filter(d=>d.startsWith(m));let work=0,rest=0,hrs=0;
@@ -312,7 +312,7 @@ function route(){
   else if(h==='giorno')dayView(state.date||todayK(),'Giorno');
   else if(h==='data')find();
   else if(h==='personale')personalMenu();
-  else if(h==='rota')personalView();
+  else if(h==='turni'||h==='rota')personalView();
   else if(h==='contatti')contacts();
   else if(h==='spazzature')trash();
   else home();
@@ -322,11 +322,11 @@ function openSheet(id){
   const p=P.find(x=>x.id===id);if(!p)return;closeSheet();
   const wa=p.tel?`<a class="wa2" href="https://wa.me/39${p.tel}">Scrivi su WhatsApp</a>`:`<div class="nn" style="display:flex;align-items:center;justify-content:center;border-radius:16px">Numero non ancora disponibile</div>`;
   const o=document.createElement('div');o.id='sheet';o.className='sh-bg';
-  o.innerHTML=`<div class="sh" role="dialog" aria-modal="true" aria-label="${esc(p.name)}"><div class="who nm rc-${p.role}"><span>${esc(p.name)}</span></div><div class="rol">${ROLES[p.role]}</div>${wa}<button type="button" class="rt" id="shr">Vedi la rota</button><button type="button" class="cl" id="shc">Chiudi</button></div>`;
+  o.innerHTML=`<div class="sh" role="dialog" aria-modal="true" aria-label="${esc(p.name)}"><div class="who nm rc-${p.role}"><span>${esc(p.name)}</span></div><div class="rol">${ROLES[p.role]}</div>${wa}<button type="button" class="rt" id="shr">Vedi i turni</button><button type="button" class="cl" id="shc">Chiudi</button></div>`;
   document.body.appendChild(o);
   o.addEventListener('click',e=>{if(e.target===o)closeSheet()});
   document.getElementById('shc').onclick=closeSheet;
-  document.getElementById('shr').onclick=()=>{const fromMenu=location.hash==='#personale';closeSheet();state.person=id;if(fromMenu)set(ME_KEY,id);location.hash='rota'};
+  document.getElementById('shr').onclick=()=>{const fromMenu=location.hash==='#personale';closeSheet();state.person=id;if(fromMenu)set(ME_KEY,id);location.hash='turni'};
   document.getElementById('shc').focus();
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
@@ -349,10 +349,10 @@ async function dec(pin){
   return JSON.parse(new TextDecoder().decode(pt));
 }
 const view=document.getElementById('view');
-if(!window.crypto||!crypto.subtle){view.innerHTML='<div class="lock"><h1>Rota Funivia<br>Faloria 2026/27</h1><p class="lerr">Questo browser non supporta l’accesso. Apri la pagina con Chrome o Safari aggiornati.</p></div>';return}
+if(!window.crypto||!crypto.subtle){view.innerHTML='<div class="lock"><h1>Turni Funivia<br>Faloria 2026/27</h1><p class="lerr">Questo browser non supporta l’accesso. Apri la pagina con Chrome o Safari aggiornati.</p></div>';return}
 const saved=lg('rf_pin');
 if(saved){try{start(await dec(saved));return}catch(e){}}
-view.innerHTML='<form class="lock" id="lk" autocomplete="off"><h1>Rota Funivia<br>Faloria 2026/27</h1><p>Inserisci il PIN che ti ha dato Franco.</p><input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="PIN" placeholder="PIN"><button type="submit" id="go">Entra</button><p class="lerr" id="le" role="alert"></p></form>';
+view.innerHTML='<form class="lock" id="lk" autocomplete="off"><h1>Turni Funivia<br>Faloria 2026/27</h1><p>Inserisci il PIN che ti ha dato Franco.</p><input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="PIN" placeholder="PIN"><button type="submit" id="go">Entra</button><p class="lerr" id="le" role="alert"></p></form>';
 const f=document.getElementById('lk'),inp=document.getElementById('pin'),le=document.getElementById('le'),go=document.getElementById('go');
 inp.focus();
 f.onsubmit=async e=>{

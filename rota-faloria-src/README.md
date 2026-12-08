@@ -1,4 +1,4 @@
-# Rota Faloria: come aggiornare
+# Turni Faloria: come aggiornare
 
 Pagina: https://refit-digital.github.io/rota-faloria/ (cartella `rota-faloria/`, cifrata con un PIN).
 Il PIN NON e in questo repository: chiedilo a Franco. Qui non ci sono dati, solo il codice.

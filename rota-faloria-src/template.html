@@ -318,6 +318,7 @@ function route(){
   else home();
 }
 function closeSheet(){const o=document.getElementById('sheet');if(o)o.remove()}
+function seeShifts(id){const fromMenu=location.hash==='#personale';closeSheet();state.person=id;if(fromMenu)set(ME_KEY,id);location.hash='turni'}
 function openSheet(id){
   const p=P.find(x=>x.id===id);if(!p)return;closeSheet();
   const wa=p.tel?`<a class="wa2" href="https://wa.me/39${p.tel}">Scrivi su WhatsApp</a>`:`<div class="nn" style="display:flex;align-items:center;justify-content:center;border-radius:16px">Numero non ancora disponibile</div>`;
@@ -326,11 +327,11 @@ function openSheet(id){
   document.body.appendChild(o);
   o.addEventListener('click',e=>{if(e.target===o)closeSheet()});
   document.getElementById('shc').onclick=closeSheet;
-  document.getElementById('shr').onclick=()=>{const fromMenu=location.hash==='#personale';closeSheet();state.person=id;if(fromMenu)set(ME_KEY,id);location.hash='turni'};
+  document.getElementById('shr').onclick=()=>seeShifts(id);
   document.getElementById('shc').focus();
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
-$('#view').addEventListener('click',e=>{const b=e.target.closest('[data-pid]');if(b)openSheet(b.dataset.pid)});
+$('#view').addEventListener('click',e=>{const b=e.target.closest('[data-pid]');if(!b)return;if(location.hash==='#personale')seeShifts(b.dataset.pid);else openSheet(b.dataset.pid)});
 window.addEventListener('hashchange',route);
 route();
 }

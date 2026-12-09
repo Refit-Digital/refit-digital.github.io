@@ -207,7 +207,7 @@ const FRANCO_TEL=D.ft;
 const ME_KEY='rf_me';
 const meId=()=>{const v=get(ME_KEY);return v&&P.some(p=>p.id===v)?v:null};
 const isMe=p=>p.id===meId();
-const sugg=pg=>`<p class="disc">Orari ricavati dal gruppo WhatsApp «Funivia 🚠 26-27». Correzioni, informazioni in più o idee? <a href="https://wa.me/${FRANCO_TEL}?text=${encodeURIComponent('Ciao Franco, ti scrivo '+(pg?'per la pagina «'+pg+'» dei ':'per i ')+'Turni Faloria: ')}">Scrivimi su WhatsApp</a> e aggiorno il sito in breve.</p>`;
+const sugg=pg=>`<p class="disc">Orari ricavati dal gruppo WhatsApp «Funivia 🚠 26-27». Correzioni, informazioni in più o idee? <a href="https://wa.me/${FRANCO_TEL}?text=${encodeURIComponent('Ciao Franco, ti scrivo '+(pg?'per la pagina «'+pg+'» dei ':'per i ')+'Turni Faloria: ')}">Scrivimi su WhatsApp</a>.</p>`;
 const inSeason=k=>k>=FIRST&&k<=LAST;
 const val=(p,k)=>p.s[IDX[k]];
 const chipCls=c=>STD[c]?c:'X';

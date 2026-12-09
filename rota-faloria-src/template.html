@@ -139,8 +139,14 @@ li.nd{opacity:.55}
 .note.svc{border-left:4px solid var(--acc)}
 .wide.alt{background:var(--ink);color:var(--bg)}.hm .wide.alt .k{font-size:clamp(18px,min(3.8dvh,6.2vw),30px)}
 .nt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
-.nt h3{margin:0;font:700 24px "Barlow Condensed";text-transform:uppercase;line-height:1.1}.nt .dt{color:var(--mut);font-size:14px;margin:2px 0 8px}
-.nt ul{margin:0;padding-left:20px}.nt li{margin:5px 0}
+.nt{padding:0;overflow:hidden}
+.nt summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:12px 16px;cursor:pointer;list-style:none}
+.nt summary::-webkit-details-marker{display:none}.nt summary:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.nt h3{margin:0;font:700 24px "Barlow Condensed";text-transform:uppercase;line-height:1.1}.nt .dt{color:var(--mut);font-size:14px;margin-top:2px}
+.nt .chev{font-size:30px;line-height:1;color:var(--mut);transition:transform .2s}.nt[open] .chev{transform:rotate(90deg)}
+.nt .nb2{padding:0 16px 14px;border-top:1px solid var(--line)}
+.nt ul{margin:10px 0 0;padding-left:20px}.nt li{margin:5px 0}
+@media(prefers-reduced-motion:reduce){.nt .chev{transition:none}}
 .disc{margin:22px 0 0;text-align:center;color:var(--mut);font-size:12.5px;line-height:1.35}.disc a{color:var(--acc);font-weight:600;white-space:nowrap}
 .pick{display:grid;gap:8px}
 .pk{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:0 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);font:600 18px Barlow;cursor:pointer;color:var(--ink);text-align:left}
@@ -262,7 +268,7 @@ function dayView(k,title){
 }
 function notes(){
   const N=(D.notes||[]).slice().sort((a,b)=>b.d.localeCompare(a.d));
-  $('#view').innerHTML=bar('Note di servizio')+(N.length?N.map(n=>`<section class="nt"><h3>${esc(n.t)}</h3><div class="dt">${esc(n.s)}</div><ul>${n.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`).join(''):'<p class="note">Nessuna nota di servizio per ora.</p>')+sugg('Note di servizio');
+  $('#view').innerHTML=bar('Note di servizio')+(N.length?N.map((n,i)=>`<details class="nt"${i===0?' open':''}><summary><span><h3>${esc(n.t)}</h3><div class="dt">${esc(n.s)}</div></span><span class="chev" aria-hidden="true">&#8250;</span></summary><div class="nb2"><ul>${n.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>`).join(''):'<p class="note">Nessuna nota di servizio per ora.</p>')+sugg('Note di servizio');
 }
 function find(){
   const t=todayK();let sel=inSeason(t)?t:FIRST;const sd=fromKey(sel);

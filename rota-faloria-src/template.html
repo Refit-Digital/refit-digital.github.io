@@ -135,6 +135,7 @@ li.nd{opacity:.55}
 .tile.ctr .ico{width:auto;height:46%;max-height:64px;max-width:none}
 .is-home .foot{margin-top:6px}
 .hm .disc{margin:0}
+.note.svc{border-left:4px solid var(--acc)}
 .disc{margin:22px 0 0;text-align:center;color:var(--mut);font-size:12.5px;line-height:1.35}.disc a{color:var(--acc);font-weight:600;white-space:nowrap}
 .pick{display:grid;gap:8px}
 .pk{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:0 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);font:600 18px Barlow;cursor:pointer;color:var(--ink);text-align:left}
@@ -168,7 +169,7 @@ li.nd{opacity:.55}
 <script>
 function start(D){
 "use strict";
-const DAYS=D.days,P=D.people,IDX={};DAYS.forEach((d,i)=>IDX[d]=i);
+const DAYS=D.days,P=D.people,DN=D.dn||{},IDX={};DAYS.forEach((d,i)=>IDX[d]=i);
 const FIRST=DAYS[0],LAST=DAYS[DAYS.length-1];
 const ROLES={cs:'Capo servizio',mac:'Macchinisti',vet:'Agenti di vettura',sta:'Agenti di stazione'};
 const STD={M:['07:30–14:00','Mattina'],ML:['07:30–17:30','Mattina lunga'],P:['13:00–19:30','Pomeriggio'],PL:['17:00–02:00','Pomeriggio lungo'],G:['07:30–19:30','Giornata'],R:['','Riposo']};
@@ -237,13 +238,13 @@ function dayView(k,title){
   state.date=k;
   const g=groups(k);
   const prev=addDays(k,-1),next=addDays(k,1);
-  const sec=(cls,label,sub,arr)=>arr.length?`<section class="grp ${cls}"><h3>${label}<small>${sub}</small></h3>${arr.sort((a,b)=>P.indexOf(a[0])-P.indexOf(b[0])).map(([p,v])=>`<div class="row">${name(p)}<span>${chip(v[0])}<span class="tm">${v[0] in STD?STD[v[0]][0]:esc(OTH[v[0]]||v[0])+(v[1]?' '+fh(v[1])+' h':'')}</span></span></div>`).join('')}</section>`:'';
+  const sec=(cls,label,sub,arr)=>arr.length?`<section class="grp ${cls}"><h3>${label}<small>${sub}</small></h3>${arr.sort((a,b)=>P.indexOf(a[0])-P.indexOf(b[0])).map(([p,v])=>`<div class="row">${name(p)}<span>${chip(v[0])}<span class="tm">${v[0] in STD?esc(v[3]||STD[v[0]][0]):esc(OTH[v[0]]||v[0])+(v[1]?' '+fh(v[1])+' h':'')}</span></span></div>`).join('')}</section>`:'';
   let body='';
   if(!inSeason(k)){body=`<p class="note">Fuori stagione: i turni vanno dal ${short(FIRST)} 2026 al ${short(LAST)} 2027.</p>`}
   else{
     const bn=ZC[fromKey(next).getDay()]||[];
     const when=(k===todayK()?'domani':'il giorno dopo')+', '+WDL[fromKey(next).getDay()];
-    body=`<p class="note">${esc(source(k))}</p>
+    body=`<p class="note">${esc(source(k))}</p>${DN[k]?`<p class="note svc"><b>Nota di servizio.</b> ${esc(DN[k])}</p>`:''}
     <div class="bd"><span class="l">Raccolta rifiuti <b>${when}</b>:</span>${bn.length?bn.map(b=>`<span class="bin ${BIN[b][0]}">${b}</span><span class="l">${BIN[b][1]}</span>`).join(''):'<span class="l">nessuna</span>'}</div>`
     +sec('m','Mattina',`${g.m.length} persone`,g.m)+sec('p','Pomeriggio',`${g.p.length} persone`,g.p)+sec('g','Giornata intera',`${g.g.length} persone`,g.g)+sec('x','Altro','',g.x)
     +(g.r.length?`<section class="grp r"><h3>Riposo<small>${g.r.length} persone</small></h3><div class="rest">${g.r.map(([p])=>name(p)).join('')}</div></section>`:'')

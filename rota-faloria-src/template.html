@@ -139,7 +139,7 @@ li.nd{opacity:.55}
 .tile.cal.t1 .ch{background:light-dark(#2f5775,#2b4a63)}
 .tile.cal .k{text-align:center;color:#fff}
 .tile.cal .cb{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 10px 8px}
-.tile.cal .n{display:block}
+.tile.cal .n{display:block}.tile.cal .sub b{font-weight:600;color:var(--ink)}
 .tile.cal .sub{display:block;align-self:stretch;text-align:center;font-size:inherit;text-transform:none}
 .tile.ctr{align-items:center;justify-content:center;gap:10px}
 .tile.ctr .ico{width:auto;height:46%;max-height:64px;max-width:none}
@@ -240,7 +240,7 @@ function source(k){
 function bar(title,href,label){return `<div class="bar"><a class="back" href="${href||'#'}" aria-label="${label||'Home'}">&#8249; ${label||'Home'}</a><h2>${esc(title)}</h2></div>`}
 function homeCard(label,k){
   const d=fromKey(k);
-  return `<a class="tile cal ${label==='Oggi'?'t0':'t1'}" href="#${label==='Oggi'?'oggi':'domani'}"><span class="ch"><span class="k"><span class="fx" data-f=".045" data-m="30">${label}</span></span></span><span class="cb"><span class="n">${d.getDate()}</span><span class="sub"><span class="fx" data-f=".03" data-m="20">${WDL[d.getDay()]} ${MONL[d.getMonth()]}</span></span></span></a>`;
+  return `<a class="tile cal ${label==='Oggi'?'t0':'t1'}" href="#${label==='Oggi'?'oggi':'domani'}"><span class="ch"><span class="k"><span class="fx" data-f=".045" data-m="30">${label}</span></span></span><span class="cb"><span class="n">${d.getDate()}</span><span class="sub"><span class="fx" data-g="sub" data-f=".03" data-m="20">${WDL[d.getDay()]} <b>${MONS[d.getMonth()]}</b></span></span></span></a>`;
 }
 function home(){
   const t=todayK(),tm=addDays(t,1);
@@ -286,6 +286,8 @@ function fitTo(el,box,min,max){
 }
 function fitAll(){
   document.querySelectorAll('.fx').forEach(e=>{const cap=Math.min(+e.dataset.m||40,innerHeight*(+e.dataset.f||.05));fitTo(e,e.parentElement.clientWidth,12,cap)});
+  const gs={};document.querySelectorAll('.fx[data-g]').forEach(e=>{(gs[e.dataset.g]=gs[e.dataset.g]||[]).push(e)});
+  Object.values(gs).forEach(a=>{const m=Math.min(...a.map(e=>parseFloat(e.style.fontSize)));a.forEach(e=>e.style.fontSize=m+'px')});
 }
 function find(){
   const t=todayK();let sel=inSeason(t)?t:FIRST;const sd=fromKey(sel);

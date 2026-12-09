@@ -141,6 +141,14 @@ li.nd{opacity:.55}
 .tile.cal .cb{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 10px 8px}
 .tile.cal .n{display:block}.tile.cal .sub b{font-weight:600;color:var(--ink)}
 .tile.cal .sub{display:block;align-self:stretch;text-align:center;font-size:inherit;text-transform:none}
+#splash{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(6,14,20,.55);animation:spin .25s ease-out;transition:opacity .6s ease}
+#splash.out{opacity:0;pointer-events:none}
+#splash .sq{width:min(78vw,320px);aspect-ratio:1/1;background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:0 24px 60px -20px #000a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;text-align:center}
+#splash .sl{font:700 22px "Barlow Condensed";text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+#splash .sn{align-self:stretch;font-family:"Barlow Condensed";font-weight:700;text-transform:uppercase;line-height:1;color:var(--ink)}
+#splash .sc{display:inline-block;margin-top:6px;padding:12px 30px;border-radius:999px;background:var(--acc);color:#fff;font:700 22px "Barlow Condensed";text-transform:uppercase;text-decoration:none}
+@keyframes spin{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#splash{animation:none;transition:none}}
 .tile.ctr{align-items:center;justify-content:center;gap:10px}
 .tile.ctr .ico{width:auto;height:46%;max-height:64px;max-width:none}
 .is-home .foot{margin-top:6px}
@@ -305,6 +313,15 @@ function find(){
 function personalMenu(){
   $('#view').innerHTML=bar('I miei turni')+Object.keys(ROLES).map(r=>`<section class="rl"><h3 class="rc-${r}">${ROLES[r]}</h3><div class="pick">${P.filter(p=>p.role===r).map(p=>`<button type="button" class="pk${isMe(p)?' me':''}" data-pid="${p.id}"><span class="nm rc-${r}${isMe(p)?' me':''}"><span>${esc(p.name)}</span></span><span class="go2" aria-hidden="true">&#8250;</span></button>`).join('')}</div></section>`).join('')+sugg('I miei turni');
 }
+function splash(p){
+  const o=document.createElement('div');o.id='splash';o.setAttribute('role','status');
+  const parts=p.name.split(' '),a=parts.shift(),b=parts.join(' ');
+  o.innerHTML=`<div class="sq"><div class="sl">Turni di</div><div class="sn"><span class="fx" data-f=".085" data-m="60">${esc(a)}</span>${b?`<br><span class="fx" data-f=".06" data-m="40">${esc(b)}</span>`:''}</div><a href="#personale" class="sc">Cambia</a></div>`;
+  document.body.appendChild(o);fitAll();
+  const end=()=>{o.classList.add('out');setTimeout(()=>o.remove(),700)};
+  const t=setTimeout(end,2600);
+  o.addEventListener('click',e=>{if(e.target.closest('.sc'))return;clearTimeout(t);end()});
+}
 function personalView(){
   const p=P.find(x=>x.id===(state.person||meId()));
   if(!p){location.hash='personale';return}
@@ -327,6 +344,7 @@ function personalView(){
     $('#sum').innerHTML=`<span><b>${work}</b> giorni di lavoro</span><span><b>${rest}</b> riposi</span><span><b>${fh(hrs)} h</b> somma dei giorni</span>`;
   };
   show(mk);
+  if(state.skipSplash)state.skipSplash=false;else splash(p);
   $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)};
   const td=document.querySelector('li.today');if(td&&td.scrollIntoView)td.scrollIntoView({block:'center'});
 }
@@ -345,6 +363,7 @@ function trash(){
   <ul class="tw">${items.map(k=>{const d=fromKey(k),l=ZC[d.getDay()];return `<li class="${k===tm?'nx':''}"><div class="wd">${WDL[d.getDay()]}<small>${d.getDate()} ${MONS[d.getMonth()]}</small></div><div>${l.length?`<span class="bins">${l.map(b=>`<span class="bin ${BIN[b][0]}" title="${BIN[b][1]}">${b}</span>`).join('')}</span>`:'<span class="none">nessuna raccolta</span>'}${k===tm?'<span class="badge">domani</span>':''}</div></li>`}).join('')}</ul>`+sugg('Raccolta');
 }
 function route(){
+  const sp=document.getElementById('splash');if(sp)sp.remove();
   const h=(location.hash||'').replace('#','');window.scrollTo(0,0);closeSheet();document.body.classList.remove('is-home');
   if(h==='oggi')dayView(todayK(),'Oggi');
   else if(h==='domani')dayView(addDays(todayK(),1),'Domani');
@@ -358,7 +377,7 @@ function route(){
   else home();
 }
 function closeSheet(){const o=document.getElementById('sheet');if(o)o.remove()}
-function seeShifts(id){const fromMenu=location.hash==='#personale';closeSheet();state.person=id;if(fromMenu)set(ME_KEY,id);location.hash='turni'}
+function seeShifts(id){const fromMenu=location.hash==='#personale';if(fromMenu)state.skipSplash=true;closeSheet();state.person=id;if(fromMenu)set(ME_KEY,id);location.hash='turni'}
 function openSheet(id){
   const p=P.find(x=>x.id===id);if(!p)return;closeSheet();
   const wa=p.tel?`<a class="wa2" href="https://wa.me/39${p.tel}">Scrivi su WhatsApp</a>`:`<div class="nn" style="display:flex;align-items:center;justify-content:center;border-radius:16px">Numero non ancora disponibile</div>`;

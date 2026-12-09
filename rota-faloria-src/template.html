@@ -146,7 +146,6 @@ li.nd{opacity:.55}
 #splash .sq{width:min(78vw,320px);aspect-ratio:1/1;background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:0 24px 60px -20px #000a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;text-align:center}
 #splash .sl{font:700 22px "Barlow Condensed";text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
 #splash .sn{align-self:stretch;font-family:"Barlow Condensed";font-weight:700;text-transform:uppercase;line-height:1;color:var(--ink)}
-#splash .sc{display:inline-block;margin-top:6px;padding:12px 30px;border-radius:999px;background:var(--acc);color:#fff;font:700 22px "Barlow Condensed";text-transform:uppercase;text-decoration:none}
 @keyframes spin{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#splash{animation:none;transition:none}}
 .tile.ctr{align-items:center;justify-content:center;gap:10px}
@@ -316,11 +315,11 @@ function personalMenu(){
 function splash(p){
   const o=document.createElement('div');o.id='splash';o.setAttribute('role','status');
   const parts=p.name.split(' '),a=parts.shift(),b=parts.join(' ');
-  o.innerHTML=`<div class="sq"><div class="sl">Turni di</div><div class="sn"><span class="fx" data-f=".085" data-m="60">${esc(a)}</span>${b?`<br><span class="fx" data-f=".06" data-m="40">${esc(b)}</span>`:''}</div><a href="#personale" class="sc">Cambia</a></div>`;
+  o.innerHTML=`<div class="sq"><div class="sl">Turni di</div><div class="sn"><span class="fx" data-f=".085" data-m="60">${esc(a)}</span>${b?`<br><span class="fx" data-f=".06" data-m="40">${esc(b)}</span>`:''}</div></div>`;
   document.body.appendChild(o);fitAll();
   const end=()=>{o.classList.add('out');setTimeout(()=>o.remove(),1300)};
   const t=setTimeout(end,1600);
-  o.addEventListener('click',e=>{if(e.target.closest('.sc'))return;clearTimeout(t);end()});
+  o.addEventListener('click',()=>{clearTimeout(t);end()});
 }
 function personalView(){
   const p=P.find(x=>x.id===(state.person||meId()));

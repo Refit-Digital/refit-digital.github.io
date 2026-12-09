@@ -134,13 +134,13 @@ li.nd{opacity:.55}
 .tile.ctr{align-items:center;justify-content:center;gap:10px}
 .tile.ctr .ico{width:auto;height:46%;max-height:64px;max-width:none}
 .is-home .foot{margin-top:6px}
-.disc{margin:0;text-align:center;color:var(--mut);font-size:12.5px;line-height:1.35}.disc a{color:var(--acc);font-weight:600;white-space:nowrap}
+.hm .disc{margin:0}
+.disc{margin:22px 0 0;text-align:center;color:var(--mut);font-size:12.5px;line-height:1.35}.disc a{color:var(--acc);font-weight:600;white-space:nowrap}
 .pick{display:grid;gap:8px}
 .pk{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:0 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);font:600 18px Barlow;cursor:pointer;color:var(--ink);text-align:left}
 .pk.last{border:2px solid currentColor}
 .pk .go2{font-size:26px;color:var(--mut)}
 .nb{background:none;border:0;padding:0;margin:0;font:inherit;text-align:left;cursor:pointer;color:inherit}
-.sugg{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;margin:22px 0 0;border:1px dashed var(--mut);border-radius:16px;text-decoration:none;color:var(--ink);font-weight:600;padding:0 14px;text-align:center}
 .sh-bg{position:fixed;inset:0;background:#0009;z-index:20;display:flex;align-items:flex-end;justify-content:center}
 .sh{width:100%;max-width:560px;background:var(--card);border-radius:24px 24px 0 0;padding:20px 20px 24px;display:grid;gap:10px;box-shadow:0 -12px 40px #0006}
 .sh .who{font:700 26px "Barlow Condensed";line-height:1.05}
@@ -195,7 +195,7 @@ const FRANCO_TEL=D.ft;
 const ME_KEY='rf_me';
 const meId=()=>{const v=get(ME_KEY);return v&&P.some(p=>p.id===v)?v:null};
 const isMe=p=>p.id===meId();
-const sugg=pg=>`<a class="sugg" href="https://wa.me/${FRANCO_TEL}?text=${encodeURIComponent('Ciao Franco, ho un suggerimento per la pagina «'+pg+'» dei Turni Faloria: ')}">Suggerisci un cambiamento</a>`;
+const sugg=pg=>`<p class="disc">Orari ricavati dalle informazioni pubblicate nel gruppo WhatsApp «Funivia 🚠 26-27». Se hai informazioni in più o un messaggio privato che cambia qualcosa, <a href="https://wa.me/${FRANCO_TEL}?text=${encodeURIComponent('Ciao Franco, ho una correzione per '+(pg?'la pagina «'+pg+'» dei ':'i ')+'Turni Faloria: ')}">scrivimi su WhatsApp</a> e aggiorno il sito in breve.</p>`;
 const inSeason=k=>k>=FIRST&&k<=LAST;
 const val=(p,k)=>p.s[IDX[k]];
 const chipCls=c=>STD[c]?c:'X';
@@ -231,7 +231,7 @@ function home(){
    <a class="tile ctr" href="#contatti" aria-label="Contatti del personale"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8l8 2 4 12-6 4c3 7 8 12 15 15l4-6 12 4 2 8c0 4-4 7-8 7C30 54 10 34 10 15c0-4 3-7 7-7z"/></svg><span class="lab">Contatti</span></a>
    <a class="tile ctr" href="#raccolta" aria-label="Raccolta"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 6v22M14 20l8 8 8-8M6 26v18M38 26v18M38 32h10l10 10v2M6 44h5M21 44h20M51 44h7"/><circle cx="16" cy="46" r="5"/><circle cx="46" cy="46" r="5"/></svg><span class="lab">Raccolta</span></a>
   </div>
-  <p class="disc">Orari ricavati dalle informazioni pubblicate nel gruppo WhatsApp Funivia Faloria. Se hai informazioni in più o un messaggio privato che cambia qualcosa, <a href="https://wa.me/${FRANCO_TEL}?text=${encodeURIComponent('Ciao Franco, ho una correzione per i Turni Faloria: ')}">scrivimi su WhatsApp</a> e aggiorno il sito in breve.</p></div>`;
+  ${sugg()}</div>`;
 }
 function dayView(k,title){
   state.date=k;

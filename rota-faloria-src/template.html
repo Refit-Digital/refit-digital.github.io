@@ -110,7 +110,7 @@ li.nd{opacity:.55}
 /* trash */
 .tw{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
 .tw li{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.tw li.past{opacity:.5}
+
 .tw li.nx{outline:3px solid var(--acc);outline-offset:-3px;background:light-dark(#e6f4fa,#10303f)}
 .tw .wd{font:700 24px "Barlow Condensed";line-height:1}.tw .wd::first-letter{text-transform:uppercase}.tw .wd small{display:block;font:500 14px Barlow;color:var(--mut)}
 .tw .bins{justify-content:flex-start}
@@ -332,7 +332,7 @@ function trash(){
   const items=[];for(let i=0;i<7;i++)items.push(addDays(mon,i));
   $('#view').innerHTML=bar('Raccolta')+`<p class="note">Raccolta utenze non domestiche, zona C. Domani è evidenziato.</p>
   <div class="legend">${Object.keys(BIN).map(b=>`<span><span class="bin ${BIN[b][0]}">${b}</span>${BIN[b][1]}</span>`).join('')}</div>
-  <ul class="tw">${items.map(k=>{const d=fromKey(k),l=ZC[d.getDay()];return `<li class="${k===tm?'nx':''}${k<t?' past':''}"><div class="wd">${WDL[d.getDay()]}<small>${d.getDate()} ${MONS[d.getMonth()]}</small></div><div>${l.length?`<span class="bins">${l.map(b=>`<span class="bin ${BIN[b][0]}" title="${BIN[b][1]}">${b}</span>`).join('')}</span>`:'<span class="none">nessuna raccolta</span>'}${k===tm?'<span class="badge">domani</span>':''}</div></li>`}).join('')}</ul>`+sugg('Raccolta');
+  <ul class="tw">${items.map(k=>{const d=fromKey(k),l=ZC[d.getDay()];return `<li class="${k===tm?'nx':''}"><div class="wd">${WDL[d.getDay()]}<small>${d.getDate()} ${MONS[d.getMonth()]}</small></div><div>${l.length?`<span class="bins">${l.map(b=>`<span class="bin ${BIN[b][0]}" title="${BIN[b][1]}">${b}</span>`).join('')}</span>`:'<span class="none">nessuna raccolta</span>'}${k===tm?'<span class="badge">domani</span>':''}</div></li>`}).join('')}</ul>`+sugg('Raccolta');
 }
 function route(){
   const h=(location.hash||'').replace('#','');window.scrollTo(0,0);closeSheet();document.body.classList.remove('is-home');

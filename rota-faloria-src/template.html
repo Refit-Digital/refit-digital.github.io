@@ -141,7 +141,7 @@ li.nd{opacity:.55}
 .tile.cal .cb{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 10px 8px}
 .tile.cal .n{display:block}.tile.cal .sub b{font-weight:600;color:var(--ink)}
 .tile.cal .sub{display:block;align-self:stretch;text-align:center;font-size:inherit;text-transform:none}
-#splash{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(6,14,20,.55);animation:spin .25s ease-out;transition:opacity .6s ease}
+#splash{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(6,14,20,.55);animation:spin .25s ease-out;transition:opacity 1.2s ease}
 #splash.out{opacity:0;pointer-events:none}
 #splash .sq{width:min(78vw,320px);aspect-ratio:1/1;background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:0 24px 60px -20px #000a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;text-align:center}
 #splash .sl{font:700 22px "Barlow Condensed";text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
@@ -318,8 +318,8 @@ function splash(p){
   const parts=p.name.split(' '),a=parts.shift(),b=parts.join(' ');
   o.innerHTML=`<div class="sq"><div class="sl">Turni di</div><div class="sn"><span class="fx" data-f=".085" data-m="60">${esc(a)}</span>${b?`<br><span class="fx" data-f=".06" data-m="40">${esc(b)}</span>`:''}</div><a href="#personale" class="sc">Cambia</a></div>`;
   document.body.appendChild(o);fitAll();
-  const end=()=>{o.classList.add('out');setTimeout(()=>o.remove(),700)};
-  const t=setTimeout(end,2600);
+  const end=()=>{o.classList.add('out');setTimeout(()=>o.remove(),1300)};
+  const t=setTimeout(end,1600);
   o.addEventListener('click',e=>{if(e.target.closest('.sc'))return;clearTimeout(t);end()});
 }
 function personalView(){

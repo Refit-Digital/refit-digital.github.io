@@ -288,13 +288,15 @@ function notes(){
   $('#view').innerHTML=bar('Note di servizio')+(N.length?N.map((n,i)=>`<details class="nt"${i===0?' open':''}><summary><span><h3>${esc(n.t)}</h3><div class="dt">${esc(n.s)}</div></span><span class="chev" aria-hidden="true">&#8250;</span></summary><div class="nb2"><ul>${n.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>`).join(''):'<p class="note">Nessuna nota di servizio per ora.</p>')+sugg('Note di servizio');
 }
 function fitTo(el,box,min,max){
-  el.style.fontSize='100px';const w=el.getBoundingClientRect().width;if(!w)return;
-  el.style.fontSize=Math.max(min,Math.min(max,98.5*box/w)).toFixed(1)+'px';
+  const cur=parseFloat(getComputedStyle(el).fontSize),w=el.getBoundingClientRect().width;if(!w||!cur)return;
+  el.style.fontSize=Math.max(min,Math.min(max,98.5*box*cur/(w*100))).toFixed(1)+'px';
 }
 function fitAll(){
+  const y=window.scrollY;
   document.querySelectorAll('.fx').forEach(e=>{const cap=Math.min(+e.dataset.m||40,innerHeight*(+e.dataset.f||.05));fitTo(e,e.parentElement.clientWidth,12,cap)});
   const gs={};document.querySelectorAll('.fx[data-g]').forEach(e=>{(gs[e.dataset.g]=gs[e.dataset.g]||[]).push(e)});
   Object.values(gs).forEach(a=>{const m=Math.min(...a.map(e=>parseFloat(e.style.fontSize)));a.forEach(e=>e.style.fontSize=m+'px')});
+  if(Math.abs(window.scrollY-y)>1)window.scrollTo(0,y);
 }
 function find(){
   const t=todayK();let sel=inSeason(t)?t:FIRST;const sd=fromKey(sel);
@@ -391,7 +393,8 @@ function openSheet(id){
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 $('#view').addEventListener('click',e=>{const b=e.target.closest('[data-pid]');if(!b)return;if(location.hash==='#personale')seeShifts(b.dataset.pid);else openSheet(b.dataset.pid)});
 window.addEventListener('hashchange',route);
-window.addEventListener('resize',fitAll);
+let lastW=innerWidth;
+window.addEventListener('resize',()=>{const w=innerWidth;if(document.body.classList.contains('is-home')||w!==lastW)fitAll();lastW=w});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
 route();
 }

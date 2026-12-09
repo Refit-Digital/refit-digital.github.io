@@ -126,7 +126,7 @@ li.nd{opacity:.55}
 .hm .tile .k{font-size:clamp(22px,4dvh,34px)}
 .hm .tile .n{font-size:clamp(34px,7dvh,56px)}
 .hm .tile .sub{font-size:14px}
-.fit span,.fitk span{display:inline-block;white-space:nowrap}.fit{line-height:1.02}.fitk{flex:1;min-width:0}
+.fx{display:inline-block;white-space:nowrap}.hm h1{line-height:1.02}.wide>.k:first-child{flex:1;min-width:0}.tile .k,.mine .k{display:block}.tile.ctr .lab{align-self:stretch}
 @media(max-height:600px){.hm .tile .n{font-size:24px}}
 @media(max-height:680px){.hm .tile .n{font-size:30px}.hm .tile{padding:8px 14px}.hm .tile .sub{font-size:13px}}
 .hm .wide{margin:0;min-height:52px;padding:10px 20px;border-radius:22px}
@@ -232,19 +232,19 @@ function source(k){
 function bar(title,href,label){return `<div class="bar"><a class="back" href="${href||'#'}" aria-label="${label||'Home'}">&#8249; ${label||'Home'}</a><h2>${esc(title)}</h2></div>`}
 function homeCard(label,k){
   const d=fromKey(k);
-  return `<a class="tile" href="#${label==='Oggi'?'oggi':'domani'}"><span class="k">${label}</span><span><span class="n">${d.getDate()}</span><br><span class="sub">${WDL[d.getDay()]} ${MONS[d.getMonth()]}</span></span></a>`;
+  return `<a class="tile" href="#${label==='Oggi'?'oggi':'domani'}"><span class="k"><span class="fx" data-f=".05" data-m="40">${label}</span></span><span><span class="n">${d.getDate()}</span><br><span class="sub">${WDL[d.getDay()]} ${MONS[d.getMonth()]}</span></span></a>`;
 }
 function home(){
   const t=todayK(),tm=addDays(t,1);
-  document.body.classList.add('is-home');state.person=null;setTimeout(fitHome,0);
-  $('#view').innerHTML=`<div class="hm"><h1 class="fit"><span>Turni Funivia</span><br><span>Faloria 2026/27</span></h1>
+  document.body.classList.add('is-home');state.person=null;setTimeout(fitAll,0);
+  $('#view').innerHTML=`<div class="hm"><h1><span class="fx" data-f=".07" data-m="64">Turni Funivia</span><br><span class="fx" data-f=".07" data-m="64">Faloria 2026/27</span></h1>
   <div class="tiles">${homeCard('Oggi',t)}${homeCard('Domani',tm)}</div>
-  <a class="wide" href="#data"><span class="k">Cerca data</span><span class="k" aria-hidden="true">&#8250;</span></a>
-  <a class="mine" href="${meId()?'#turni':'#personale'}"><span class="k">Turni personali</span></a>
-  <a class="wide alt" href="#note"><span class="k fitk"><span>Note di servizio recenti</span></span><span class="k" aria-hidden="true">&#8250;</span></a>
+  <a class="wide" href="#data"><span class="k"><span class="fx" data-f=".055" data-m="40">Cerca data</span></span><span class="k" aria-hidden="true">&#8250;</span></a>
+  <a class="mine" href="${meId()?'#turni':'#personale'}"><span class="k"><span class="fx" data-f=".055" data-m="40">Turni personali</span></span></a>
+  <a class="wide alt" href="#note"><span class="k"><span class="fx" data-f=".055" data-m="40">Note di servizio recenti</span></span><span class="k" aria-hidden="true">&#8250;</span></a>
   <div class="tiles">
-   <a class="tile ctr" href="#contatti" aria-label="Contatti del personale"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8l8 2 4 12-6 4c3 7 8 12 15 15l4-6 12 4 2 8c0 4-4 7-8 7C30 54 10 34 10 15c0-4 3-7 7-7z"/></svg><span class="lab">Contatti</span></a>
-   <a class="tile ctr" href="#raccolta" aria-label="Raccolta"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 6v22M14 20l8 8 8-8M6 26v18M38 26v18M38 32h10l10 10v2M6 44h5M21 44h20M51 44h7"/><circle cx="16" cy="46" r="5"/><circle cx="46" cy="46" r="5"/></svg><span class="lab">Raccolta</span></a>
+   <a class="tile ctr" href="#contatti" aria-label="Contatti del personale"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8l8 2 4 12-6 4c3 7 8 12 15 15l4-6 12 4 2 8c0 4-4 7-8 7C30 54 10 34 10 15c0-4 3-7 7-7z"/></svg><span class="lab"><span class="fx" data-f=".034" data-m="26">Contatti</span></span></a>
+   <a class="tile ctr" href="#raccolta" aria-label="Raccolta"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 6v22M14 20l8 8 8-8M6 26v18M38 26v18M38 32h10l10 10v2M6 44h5M21 44h20M51 44h7"/><circle cx="16" cy="46" r="5"/><circle cx="46" cy="46" r="5"/></svg><span class="lab"><span class="fx" data-f=".034" data-m="26">Raccolta</span></span></a>
   </div>
   ${sugg()}</div>`;
 }
@@ -264,9 +264,9 @@ function dayView(k,title){
     +(g.r.length?`<section class="grp r"><h3>Riposo<small>${g.r.length} persone</small></h3><div class="rest">${g.r.map(([p])=>name(p)).join('')}</div></section>`:'')
     +(g.n.length?`<p class="note">Senza turno sul foglio: ${g.n.map(p=>esc(p.name)).join(', ')}.</p>`:'');
   }
-  $('#view').innerHTML=bar(title)+`<div class="dh"><button class="nav" id="pv" aria-label="Giorno prima"${inSeason(prev)?'':' disabled'}>&#8249;</button><div class="t">${long(k).charAt(0).toUpperCase()+long(k).slice(1)}</div><button class="nav" id="nx" aria-label="Giorno dopo"${inSeason(next)?'':' disabled'}>&#8250;</button></div>`+body+sugg(title);
+  $('#view').innerHTML=bar(title)+`<div class="dh"><button class="nav" id="pv" aria-label="Giorno prima"${inSeason(prev)?'':' disabled'}>&#8249;</button><div class="t"><span class="fx" data-f=".05" data-m="40">${long(k).charAt(0).toUpperCase()+long(k).slice(1)}</span></div><button class="nav" id="nx" aria-label="Giorno dopo"${inSeason(next)?'':' disabled'}>&#8250;</button></div>`+body+sugg(title);
   const go=kk=>{if(inSeason(kk))dayView(kk,title)};
-  $('#pv').onclick=()=>go(prev);$('#nx').onclick=()=>go(next);
+  $('#pv').onclick=()=>go(prev);$('#nx').onclick=()=>go(next);setTimeout(fitAll,0);
 }
 function notes(){
   const N=(D.notes||[]).slice().sort((a,b)=>b.d.localeCompare(a.d));
@@ -276,12 +276,8 @@ function fitTo(el,box,min,max){
   el.style.fontSize='100px';const w=el.getBoundingClientRect().width;if(!w)return;
   el.style.fontSize=Math.max(min,Math.min(max,98.5*box/w)).toFixed(1)+'px';
 }
-function fitHome(){
-  if(!document.body.classList.contains('is-home'))return;
-  const h=document.querySelector('.hm h1.fit');
-  if(h){const box=h.clientWidth,cap=Math.min(64,innerHeight*0.07);h.querySelectorAll('span').forEach(sp=>fitTo(sp,box,16,cap))}
-  const k=document.querySelector('.wide.alt .fitk');
-  if(k){const sp=k.querySelector('span');fitTo(sp,k.clientWidth-4,14,30)}
+function fitAll(){
+  document.querySelectorAll('.fx').forEach(e=>{const cap=Math.min(+e.dataset.m||40,innerHeight*(+e.dataset.f||.05));fitTo(e,e.parentElement.clientWidth,12,cap)});
 }
 function find(){
   const t=todayK();let sel=inSeason(t)?t:FIRST;const sd=fromKey(sel);
@@ -367,8 +363,8 @@ function openSheet(id){
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 $('#view').addEventListener('click',e=>{const b=e.target.closest('[data-pid]');if(!b)return;if(location.hash==='#personale')seeShifts(b.dataset.pid);else openSheet(b.dataset.pid)});
 window.addEventListener('hashchange',route);
-window.addEventListener('resize',fitHome);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHome);
+window.addEventListener('resize',fitAll);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
 route();
 }
 </script>

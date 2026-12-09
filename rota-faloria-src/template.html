@@ -207,7 +207,7 @@ const FRANCO_TEL=D.ft;
 const ME_KEY='rf_me';
 const meId=()=>{const v=get(ME_KEY);return v&&P.some(p=>p.id===v)?v:null};
 const isMe=p=>p.id===meId();
-const sugg=pg=>`<p class="disc">Orari ricavati dalle informazioni pubblicate nel gruppo WhatsApp «Funivia 🚠 26-27». Se hai informazioni in più o un messaggio privato che cambia qualcosa, <a href="https://wa.me/${FRANCO_TEL}?text=${encodeURIComponent('Ciao Franco, ho una correzione per '+(pg?'la pagina «'+pg+'» dei ':'i ')+'Turni Faloria: ')}">scrivimi su WhatsApp</a> e aggiorno il sito in breve. Hai un'idea su cosa aggiungere? <a href="https://wa.me/${FRANCO_TEL}?text=${encodeURIComponent('Ciao Franco, ho un\'idea per i Turni Faloria: ')}">dimmela qui</a>.</p>`;
+const sugg=pg=>`<p class="disc">Orari ricavati dal gruppo WhatsApp «Funivia 🚠 26-27». Correzioni, informazioni in più o idee? <a href="https://wa.me/${FRANCO_TEL}?text=${encodeURIComponent('Ciao Franco, ti scrivo '+(pg?'per la pagina «'+pg+'» dei ':'per i ')+'Turni Faloria: ')}">Scrivimi su WhatsApp</a> e aggiorno il sito in breve.</p>`;
 const inSeason=k=>k>=FIRST&&k<=LAST;
 const val=(p,k)=>p.s[IDX[k]];
 const chipCls=c=>STD[c]?c:'X';

@@ -152,7 +152,7 @@ li.nd{opacity:.55}
 .tile.ctr .ico{width:auto;height:46%;max-height:64px;max-width:none}
 .is-home .foot{margin-top:6px}
 .hm .disc{margin:0}
-.note.svc{border-left:4px solid var(--acc)}
+.note.svc{border-left:4px solid var(--acc)}.nl{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .wide.alt{background:var(--ink);color:var(--bg)}.hm .wide.alt .k{font-size:clamp(18px,min(3.8dvh,6.2vw),30px)}
 .nt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
 .nt{padding:0;overflow:hidden}
@@ -274,7 +274,7 @@ function dayView(k,title){
   else{
     const bn=ZC[fromKey(next).getDay()]||[];
     const when=(k===todayK()?'domani':'il giorno dopo')+', '+WDL[fromKey(next).getDay()];
-    body=`<p class="note">${esc(source(k))}</p>${DN[k]?`<p class="note svc"><b>Nota di servizio.</b> ${esc(DN[k])}</p>`:''}
+    body=`<p class="note">${esc(source(k))}</p>${DN[k]?`<p class="note svc"><b><a class="nl" href="#note/${k}">Nota di servizio</a>.</b> ${esc(DN[k])}</p>`:''}
     <div class="bd"><span class="l">Raccolta rifiuti <b>${when}</b>:</span>${bn.length?bn.map(b=>`<span class="bin ${BIN[b][0]}">${b}</span><span class="l">${BIN[b][1]}</span>`).join(''):'<span class="l">nessuna</span>'}</div>`
     +sec('m','Mattina',`${g.m.length} persone`,g.m)+sec('p','Pomeriggio',`${g.p.length} persone`,g.p)+sec('g','Giornata intera',`${g.g.length} persone`,g.g)+sec('x','Altro','',g.x)
     +(g.r.length?`<section class="grp r"><h3>Riposo<small>${g.r.length} persone</small></h3><div class="rest">${g.r.map(([p])=>name(p)).join('')}</div></section>`:'')
@@ -284,9 +284,10 @@ function dayView(k,title){
   const go=kk=>{if(inSeason(kk))dayView(kk,title)};
   $('#pv').onclick=()=>go(prev);$('#nx').onclick=()=>go(next);setTimeout(fitAll,0);
 }
-function notes(){
+function notes(arg){
   const N=(D.notes||[]).slice().sort((a,b)=>b.d.localeCompare(a.d));
-  $('#view').innerHTML=bar('Note di servizio')+(N.length?N.map((n,i)=>`<details class="nt"${i===0?' open':''}><summary><span><h3>${esc(n.t)}</h3><div class="dt">${esc(n.s)}</div></span><span class="chev" aria-hidden="true">&#8250;</span></summary><div class="nb2"><ul>${n.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>`).join(''):'<p class="note">Nessuna nota di servizio per ora.</p>')+sugg('Note di servizio');
+  const op=arg?N.findIndex(n=>(n.days||[]).includes(arg)):-1,opn=op>=0?op:0;
+  $('#view').innerHTML=bar('Note di servizio')+(N.length?N.map((n,i)=>`<details class="nt"${i===opn?' open':''}><summary><span><h3>${esc(n.t)}</h3><div class="dt">${esc(n.s)}</div></span><span class="chev" aria-hidden="true">&#8250;</span></summary><div class="nb2"><ul>${n.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>`).join(''):'<p class="note">Nessuna nota di servizio per ora.</p>')+sugg('Note di servizio');
 }
 function fitTo(el,box,min,max){
   const cur=parseFloat(getComputedStyle(el).fontSize),w=el.getBoundingClientRect().width;if(!w||!cur)return;
@@ -341,7 +342,7 @@ function personalView(){
       if(v[0]==='R')rest++;else{work++;hrs+=v[1]}
       const lab=v[0] in STD?(v[3]||STD[v[0]][0]):(OTH[v[0]]||v[0]);
       const sub=v[0] in STD?STD[v[0]][1]:'';
-      return `<li class="d${wd===0||wd===6?' we':''}${k===t?' today':''}"><div class="dn">${d.getDate()}<small>${WD[wd]}</small></div>${chip(v[0])}<div class="tt">${v[0]==='R'?'Riposo':esc(lab)}${v[0]!=='R'&&(sub||v[2])?`<i>${esc(sub)}${v[2]?(sub?' \u00b7 ':'')+'<span class="flag">'+esc(v[2])+'</span>':''}</i>`:''}</div><div class="hh">${v[0]==='R'||!v[1]?'':fh(v[1])+' h'}</div></li>`}).join('');
+      return `<li class="d${wd===0||wd===6?' we':''}${k===t?' today':''}"><div class="dn">${d.getDate()}<small>${WD[wd]}</small></div>${chip(v[0])}<div class="tt">${v[0]==='R'?'Riposo':esc(lab)}${v[0]!=='R'&&(sub||v[2])?`<i>${esc(sub)}${v[2]?(sub?' \u00b7 ':'')+'<span class="flag">'+esc(v[2]).replace(/nota di servizio/i,m=>'<a class="nl" href="#note/'+k+'">'+m+'</a>')+'</span>':''}</i>`:''}</div><div class="hh">${v[0]==='R'||!v[1]?'':fh(v[1])+' h'}</div></li>`}).join('');
     $('#list').innerHTML=rows;
     $('#sum').innerHTML=`<span><b>${work}</b> giorni di lavoro</span><span><b>${rest}</b> riposi</span><span><b>${fh(hrs)} h</b> somma dei giorni</span>`;
   };
@@ -366,14 +367,14 @@ function trash(){
 }
 function route(){
   const sp=document.getElementById('splash');if(sp)sp.remove();
-  const h=(location.hash||'').replace('#','');window.scrollTo(0,0);closeSheet();document.body.classList.remove('is-home');
+  const hh=(location.hash||'').replace('#','').split('/'),h=hh[0],arg=hh[1];window.scrollTo(0,0);closeSheet();document.body.classList.remove('is-home');
   if(h==='oggi')dayView(todayK(),'Oggi');
   else if(h==='domani')dayView(addDays(todayK(),1),'Domani');
   else if(h==='giorno')dayView(state.date||todayK(),'Giorno');
   else if(h==='data')find();
   else if(h==='personale')personalMenu();
   else if(h==='turni'||h==='rota')personalView();
-  else if(h==='note')notes();
+  else if(h==='note')notes(arg);
   else if(h==='contatti')contacts();
   else if(h==='raccolta'||h==='spazzature')trash();
   else home();

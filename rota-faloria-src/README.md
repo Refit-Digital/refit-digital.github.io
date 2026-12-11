@@ -15,3 +15,10 @@ Il PIN NON e in questo repository: chiedilo a Franco. Qui non ci sono dati, solo
 
 La nota "Aggiornamento del ..." e i confini tra i fogli sono in `template.html` (funzione `source(k)`).
 Dipendenza: `pip install cryptography`.
+
+## Regole sugli orari (da Franco)
+Orari standard: M 07:30-14:00, ML 07:30-17:30, P 13:00-19:30, PL 17:00-02:00.
+Il turno ML finisce 30 minuti dopo l'inizio del PL. Quindi se una nota di servizio anticipa l'inizio del PL di un
+certo tempo, anche la fine del ML si anticipa dello stesso tempo (esempio 12 dicembre: PL dalle 16:00, ML 06:30-16:30,
+10 ore). Applicare questa logica a tutte le note future, anche se le ore scritte sul foglio sono diverse.
+Gli orari cambiati hanno nota "Orario cambiato: nota di servizio" e l'orario esatto nel quarto elemento della cella.

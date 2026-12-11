@@ -287,8 +287,8 @@ function dayView(k,title){
 }
 function notes(arg){
   const N=(D.notes||[]).slice().sort((a,b)=>b.d.localeCompare(a.d));
-  const op=arg?N.findIndex(n=>(n.days||[]).includes(arg)):-1,opn=op>=0?op:0;
-  $('#view').innerHTML=bar('Note di servizio')+(N.length?N.map((n,i)=>`<details class="nt"${i===opn?' open':''}><summary><span><h3>${esc(n.t)}</h3><div class="dt">${esc(n.s)}</div></span><span class="chev" aria-hidden="true">&#8250;</span></summary><div class="nb2"><ul>${n.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>`).join(''):'<p class="note">Nessuna nota di servizio per ora.</p>')+sugg('Note di servizio');
+  const ops=arg?N.map((n,i)=>(n.days||[]).includes(arg)?i:-1).filter(i=>i>=0):[],opn=ops.length?ops:[0];
+  $('#view').innerHTML=bar('Note di servizio')+(N.length?N.map((n,i)=>`<details class="nt"${opn.includes(i)?' open':''}><summary><span><h3>${esc(n.t)}</h3><div class="dt">${esc(n.s)}</div></span><span class="chev" aria-hidden="true">&#8250;</span></summary><div class="nb2"><ul>${n.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>`).join(''):'<p class="note">Nessuna nota di servizio per ora.</p>')+sugg('Note di servizio');
 }
 function fitTo(el,box,min,max){
   const cur=parseFloat(getComputedStyle(el).fontSize),w=el.getBoundingClientRect().width;if(!w||!cur)return;

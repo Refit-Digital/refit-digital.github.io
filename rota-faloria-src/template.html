@@ -200,7 +200,7 @@ const DAYS=D.days,P=D.people,DN=D.dn||{},IDX={};DAYS.forEach((d,i)=>IDX[d]=i);
 const FIRST=DAYS[0],LAST=DAYS[DAYS.length-1];
 const ROLES={cs:'Capo servizio',mac:'Macchinisti',vet:'Agenti di vettura',sta:'Agenti di stazione'};
 const STD={M:['07:30–14:00','Mattina'],ML:['07:30–17:30','Mattina lunga'],P:['13:00–19:30','Pomeriggio'],PL:['17:00–02:00','Pomeriggio lungo'],G:['07:30–19:30','Giornata'],R:['','Riposo']};
-const OTH={VETT:'Vettura',VIS:'Visite',VT1:'Collaudo VT1',VT2:'Collaudo VT2',VT3:'Collaudo VT3',VT4:'Collaudo VT4',FORM:'Formazione',DPI:'Corso DPI',CORSO:'Corso',MACC:'Macchina',MANDRES:'Mandres',CORTINA:'Cortina',FALORIA:'Faloria',CS:'Capo servizio',SCS:'Sostituto CS',D:'D'};
+const OTH={VETT:'Vettura',VIS:'Visite',VT1:'Collaudo VT1',VT2:'Collaudo VT2',VT3:'Collaudo VT3',VT4:'Collaudo VT4',FORM:'Formazione',DPI:'Corso DPI',ABIL:'Abilitazione',CORSO:'Corso',MACC:'Macchina',MANDRES:'Mandres',CORTINA:'Cortina',FALORIA:'Faloria',CS:'Capo servizio',SCS:'Sostituto CS',D:'D'};
 const BIN={S:['s','Secco'],U:['u','Umido'],C:['c','Carta e cartone'],VL:['vl','Vetro e lattine'],P:['p','Plastica'],B:['b','Biancheria']};
 const ZC={1:['U','C','VL','P'],2:['S'],3:['U','C','P'],4:['S','VL'],5:['U','C','B'],6:['S','VL','P'],0:[]};
 const WD=['dom','lun','mar','mer','gio','ven','sab'],WDL=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
@@ -240,7 +240,8 @@ function groups(k){
 function nextShift(p,from){for(let i=IDX[from]!==undefined?IDX[from]:0;i<DAYS.length;i++){const v=p.s[i];if(v&&v[0]!=='R')return i}return -1}
 function source(k){
   if(k>='2027-01-13')return 'Turni provvisori dal foglio del 24 novembre: possono cambiare.';
-  if(k>'2026-12-19')return 'Foglio del 1 dicembre: dopo gli aggiornamenti del 7 e del 9 dicembre alcuni turni possono essere cambiati.';
+  if(k>'2026-12-23')return 'Foglio del 1 dicembre: dopo gli aggiornamenti del 7, 9 e 11 dicembre alcuni turni possono essere cambiati.';
+  if(k>'2026-12-10')return 'Aggiornamento dell’11 dicembre.';
   if(k>'2026-12-09')return 'Aggiornamento del 9 dicembre.';
   return 'Aggiornamento del 7 dicembre.';
 }

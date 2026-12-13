@@ -224,7 +224,7 @@ const FRANCO_TEL=D.ft;
 const ME_KEY='rf_me';
 const meId=()=>{const v=get(ME_KEY);return v&&P.some(p=>p.id===v)?v:null};
 const isMe=p=>p.id===meId();
-const sugg=pg=>`<p class="disc">Orari ricavati dal gruppo WhatsApp «Funivia 🚠 26-27». Correzioni, informazioni in più o idee? <a href="https://wa.me/${FRANCO_TEL}?text=${encodeURIComponent('Ciao Franco, ti scrivo '+(pg?'per la pagina «'+pg+'» dei ':'per i ')+'Turni Faloria: ')}">Scrivimi su WhatsApp</a>.</p>`;
+const sugg=pg=>`<p class="disc"><a href="privacy.html">Privacy</a> · Orari ricavati dal gruppo WhatsApp «Funivia 🚠 26-27». Correzioni, informazioni in più o idee? <a href="https://wa.me/${FRANCO_TEL}?text=${encodeURIComponent('Ciao Franco, ti scrivo '+(pg?'per la pagina «'+pg+'» dei ':'per i ')+'Turni Faloria: ')}">Scrivimi su WhatsApp</a>.</p>`;
 const inSeason=k=>k>=FIRST&&k<=LAST;
 const val=(p,k)=>p.s[IDX[k]];
 const chipCls=c=>STD[c]?c:'X';
@@ -419,7 +419,7 @@ const view=document.getElementById('view');
 if(!window.crypto||!crypto.subtle){view.innerHTML='<div class="lock"><h1>Turni Funivia<br>Faloria 2026/27</h1><p class="lerr">Questo browser non supporta l’accesso. Apri la pagina con Chrome o Safari aggiornati.</p></div>';return}
 const saved=lg('rf_pin');
 if(saved){try{start(await dec(saved));return}catch(e){}}
-view.innerHTML='<form class="lock" id="lk" autocomplete="off"><h1>Turni Funivia<br>Faloria 2026/27</h1><p>Inserisci il PIN che ti ha dato Franco.</p><input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="PIN" placeholder="PIN"><button type="submit" id="go">Entra</button><p class="lerr" id="le" role="alert"></p></form>';
+view.innerHTML='<form class="lock" id="lk" autocomplete="off"><h1>Turni Funivia<br>Faloria 2026/27</h1><p>Inserisci il PIN che ti ha dato Franco.</p><input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="PIN" placeholder="PIN"><button type="submit" id="go">Entra</button><p class="lerr" id="le" role="alert"></p><p class="disc"><a href="privacy.html">Informativa privacy</a></p></form>';
 const f=document.getElementById('lk'),inp=document.getElementById('pin'),le=document.getElementById('le'),go=document.getElementById('go');
 inp.focus();
 f.onsubmit=async e=>{

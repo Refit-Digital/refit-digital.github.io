@@ -22,3 +22,7 @@ Il turno ML finisce 30 minuti dopo l'inizio del PL. Quindi se una nota di serviz
 certo tempo, anche la fine del ML si anticipa dello stesso tempo (esempio 12 dicembre: PL dalle 16:00, ML 06:30-16:30,
 10 ore). Applicare questa logica a tutte le note future, anche se le ore scritte sul foglio sono diverse.
 Gli orari cambiati hanno nota "Orario cambiato: nota di servizio" e l'orario esatto nel quarto elemento della cella.
+
+## Dopo ogni aggiornamento (da Franco)
+Nella risposta dire sempre a Franco se è cambiato qualcosa nei suoi turni (nel foglio è "Siorpais", id `francesco-siorpais`),
+confrontando i dati prima e dopo; se non è cambiato niente, dirlo comunque in una riga.

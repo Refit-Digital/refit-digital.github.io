@@ -95,6 +95,7 @@ select{width:100%;min-height:52px;font:600 18px Barlow;color:var(--ink);backgrou
 ol{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 li.d{display:grid;grid-template-columns:48px 62px 1fr auto;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid var(--line)}
 li.d:first-child{border-top:0}
+#list li.d{cursor:pointer;-webkit-tap-highlight-color:transparent}#list li.d:active{background:var(--line)}
 li.we .dn{color:#c0392b}li.today{outline:3px solid var(--acc);outline-offset:-3px}
 .dn{font:700 27px "Barlow Condensed";line-height:1;text-align:right}.dn small{display:block;font:500 13px Barlow;color:var(--mut);text-transform:lowercase}
 li.d .chip{text-align:center}
@@ -282,7 +283,7 @@ function dayView(k,title){
     +(g.r.length?`<section class="grp r"><h3>Riposo<small>${g.r.length} persone</small></h3><div class="rest">${g.r.map(([p])=>name(p)).join('')}</div></section>`:'')
     +(g.n.length?`<p class="note">Senza turno sul foglio: ${g.n.map(p=>esc(p.name)).join(', ')}.</p>`:'');
   }
-  $('#view').innerHTML=bar(title)+`<div class="dh"><button class="nav" id="pv" aria-label="Giorno prima"${inSeason(prev)?'':' disabled'}>&#8249;</button><div class="t"><span class="fx" data-f=".05" data-m="40">${long(k).charAt(0).toUpperCase()+long(k).slice(1)}</span></div><button class="nav" id="nx" aria-label="Giorno dopo"${inSeason(next)?'':' disabled'}>&#8250;</button></div>`+body+sugg(title);
+  $('#view').innerHTML=(state.from==='turni'?bar(title,'#turni','Turni'):bar(title))+`<div class="dh"><button class="nav" id="pv" aria-label="Giorno prima"${inSeason(prev)?'':' disabled'}>&#8249;</button><div class="t"><span class="fx" data-f=".05" data-m="40">${long(k).charAt(0).toUpperCase()+long(k).slice(1)}</span></div><button class="nav" id="nx" aria-label="Giorno dopo"${inSeason(next)?'':' disabled'}>&#8250;</button></div>`+body+sugg(title);
   const go=kk=>{if(inSeason(kk))dayView(kk,title)};
   $('#pv').onclick=()=>go(prev);$('#nx').onclick=()=>go(next);setTimeout(fitAll,0);
 }
@@ -334,24 +335,25 @@ function personalView(){
   if(i>=0){const v=p.s[i],k=DAYS[i],isT=k===t;const after=[];for(let j=i+1;j<DAYS.length&&after.length<3;j++){const w=p.s[j];if(w&&w[0]!=='R')after.push(short(DAYS[j])+' '+w[0])}
     pass=`<div class="pass"><div class="lab">${isT?'Oggi lavori':(from===FIRST&&t<FIRST?'Primo giorno di lavoro':'Prossimo turno')}</div><div class="code">${esc(v[0])}</div><div><div class="when">${long(k)}</div><div class="hrs">${v[0] in STD?(v[3]||STD[v[0]][0]):esc(OTH[v[0]]||v[0])}</div><div>${esc(v[0] in STD?STD[v[0]][1]:(OTH[v[0]]||''))}${v[1]?' · '+fh(v[1])+' h':''}</div></div><div class="after">Poi: ${after.join(' · ')||'nessun altro turno'}</div></div>`}
   const ms=[...new Set(DAYS.map(d=>d.slice(0,7)))];
-  const cur=t.slice(0,7);let mk=ms.includes(cur)?cur:ms[0];
+  const cur=t.slice(0,7);let mk=ms.includes(cur)?cur:ms[0];const back=state.pk;state.pk=null;if(back&&ms.includes(back.slice(0,7)))mk=back.slice(0,7);
   $('#view').innerHTML=bar('I miei turni','#personale','Cambia')+`<div class="nm rc-${p.role}" style="margin-top:8px;font-size:21px"><span>${esc(p.name)}</span> <span style="color:var(--mut);font-weight:500;font-size:15px">\u00b7 ${ROLES[p.role]}</span></div>${pass}<div class="tabs" id="tabs" role="toolbar" aria-label="Mese">${ms.map(m=>{const mo=+m.split('-')[1];return `<button type="button" data-k="${m}" aria-pressed="false">${MON[mo-1][0].toUpperCase()+MON[mo-1].slice(1)}</button>`}).join('')}</div><div class="sum" id="sum"></div><ol id="list"></ol><p class="note" style="margin-top:12px">${esc(source(from))} Dopo il 12 gennaio i turni vengono ancora dal foglio del 24 novembre. In caso di dubbio vale il foglio originale.</p>`+sugg('Turni di '+p.name);
   const show=m=>{
     document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===m));
     const ds=DAYS.filter(d=>d.startsWith(m));let work=0,rest=0,hrs=0;
     const rows=ds.map(k=>{const v=p.s[IDX[k]],d=fromKey(k),wd=d.getDay();
-      if(!v)return `<li class="d nd"><div class="dn">${d.getDate()}<small>${WD[wd]}</small></div><div></div><div class="tt">Senza turno sul foglio</div><div class="hh"></div></li>`;
+      if(!v)return `<li class="d nd" data-k="${k}"><div class="dn">${d.getDate()}<small>${WD[wd]}</small></div><div></div><div class="tt">Senza turno sul foglio</div><div class="hh"></div></li>`;
       if(v[0]==='R')rest++;else{work++;hrs+=v[1]}
       const lab=v[0] in STD?(v[3]||STD[v[0]][0]):(OTH[v[0]]||v[0]);
       const sub=v[0] in STD?STD[v[0]][1]:'';
-      return `<li class="d${wd===0||wd===6?' we':''}${k===t?' today':''}"><div class="dn">${d.getDate()}<small>${WD[wd]}</small></div>${chip(v[0])}<div class="tt">${v[0]==='R'?'Riposo':esc(lab)}${v[0]!=='R'&&(sub||v[2])?`<i>${esc(sub)}${v[2]?(sub?' \u00b7 ':'')+'<span class="flag">'+esc(v[2]).replace(/nota di servizio/i,m=>'<a class="nl" href="#note/'+k+'">'+m+'</a>')+'</span>':''}</i>`:''}</div><div class="hh">${v[0]==='R'||!v[1]?'':fh(v[1])+' h'}</div></li>`}).join('');
+      return `<li class="d${wd===0||wd===6?' we':''}${k===t?' today':''}" data-k="${k}"><div class="dn">${d.getDate()}<small>${WD[wd]}</small></div>${chip(v[0])}<div class="tt">${v[0]==='R'?'Riposo':esc(lab)}${v[0]!=='R'&&(sub||v[2])?`<i>${esc(sub)}${v[2]?(sub?' \u00b7 ':'')+'<span class="flag">'+esc(v[2]).replace(/nota di servizio/i,m=>'<a class="nl" href="#note/'+k+'">'+m+'</a>')+'</span>':''}</i>`:''}</div><div class="hh">${v[0]==='R'||!v[1]?'':fh(v[1])+' h'}</div></li>`}).join('');
     $('#list').innerHTML=rows;
     $('#sum').innerHTML=`<span><b>${work}</b> giorni di lavoro</span><span><b>${rest}</b> riposi</span><span><b>${fh(hrs)} h</b> somma dei giorni</span>`;
   };
   show(mk);
   if(state.skipSplash)state.skipSplash=false;else splash(p);
   $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)};
-  const td=document.querySelector('li.today');if(td&&td.scrollIntoView)td.scrollIntoView({block:'center'});
+  $('#list').onclick=e=>{const li=e.target.closest('li.d');if(!li||e.target.closest('a'))return;state.date=li.dataset.k;state.from='turni';state.pk=li.dataset.k;state.skipSplash=true;location.hash='giorno'};
+  const td=(back&&document.querySelector('li.d[data-k="'+back+'"]'))||document.querySelector('li.today');if(td&&td.scrollIntoView)td.scrollIntoView({block:'center'});
 }
 function contacts(){
   const dup={};P.forEach(p=>{if(p.tel)(dup[p.tel]=dup[p.tel]||[]).push(p)});
@@ -369,7 +371,7 @@ function trash(){
 }
 function route(){
   const sp=document.getElementById('splash');if(sp)sp.remove();
-  const hh=(location.hash||'').replace('#','').split('/'),h=hh[0],arg=hh[1];window.scrollTo(0,0);closeSheet();document.body.classList.remove('is-home');
+  const hh=(location.hash||'').replace('#','').split('/'),h=hh[0],arg=hh[1];window.scrollTo(0,0);closeSheet();document.body.classList.remove('is-home');if(h!=='giorno'&&h!=='turni')state.from=null;
   if(h==='oggi')dayView(todayK(),'Oggi');
   else if(h==='domani')dayView(addDays(todayK(),1),'Domani');
   else if(h==='giorno')dayView(state.date||todayK(),'Giorno');

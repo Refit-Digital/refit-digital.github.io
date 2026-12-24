@@ -242,6 +242,7 @@ function nextShift(p,from){for(let i=IDX[from]!==undefined?IDX[from]:0;i<DAYS.le
 function source(k){
   if(k>='2027-01-13')return 'Turni provvisori dal foglio del 24 novembre: possono cambiare.';
   if(k>'2026-12-31')return 'Aggiornamento del 20 dicembre.';
+  if(k>'2026-12-23')return 'Aggiornamento del 24 dicembre.';
   if(k>'2026-12-15')return 'Aggiornamento del 16 dicembre.';
   if(k>'2026-12-10')return 'Aggiornamento dell’11 dicembre.';
   if(k>'2026-12-09')return 'Aggiornamento del 9 dicembre.';

@@ -1,0 +1,29 @@
+name: Meteo Faloria
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['rota-faloria-src/meteo.py', '.github/workflows/meteo-faloria.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency: meteo-faloria
+jobs:
+  meteo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 rota-faloria-src/meteo.py
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rota-faloria/meteo.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Meteo Faloria"
+          git pull -q --rebase
+          git push -q
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

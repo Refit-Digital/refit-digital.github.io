@@ -140,6 +140,8 @@ li.nd{opacity:.55}
 .tile.cal.t1 .ch{background:light-dark(#2f5775,#2b4a63)}
 .tile.cal .k{text-align:center;color:#fff}
 .tile.cal .cb{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 10px 8px}
+.tile.cal .nr{align-self:stretch;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px}
+.tile.cal .tp{display:block;font:600 12px Barlow,system-ui,sans-serif;text-transform:uppercase;color:var(--mut);line-height:1.1;min-width:0}.tile.cal .tp b{display:block;font:700 clamp(18px,5.6vw,24px) "Barlow Condensed";color:var(--ink);text-transform:none}
 .tile.cal .n{display:block}.tile.cal .sub b{font-weight:600;color:var(--ink)}
 .tile.cal .sub{display:block;align-self:stretch;text-align:center;font-size:inherit;text-transform:none}
 #splash{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(6,14,20,.55);animation:spin .25s ease-out;transition:opacity 1.2s ease}
@@ -225,7 +227,7 @@ const FRANCO_TEL=D.ft;
 const ME_KEY='rf_me';
 const meId=()=>{const v=get(ME_KEY);return v&&P.some(p=>p.id===v)?v:null};
 const isMe=p=>p.id===meId();
-const sugg=pg=>`<p class="disc"><a href="privacy.html">Privacy</a> · Orari ricavati dal gruppo WhatsApp «Funivia 🚠 26-27». Correzioni, informazioni in più o idee? <a href="https://wa.me/${FRANCO_TEL}?text=${encodeURIComponent('Ciao Franco, ti scrivo '+(pg?'per la pagina «'+pg+'» dei ':'per i ')+'Turni Faloria: ')}">Scrivimi su WhatsApp</a>.</p>`;
+const sugg=pg=>`<p class="disc"><a href="privacy.html">Privacy</a> · Orari ricavati dal gruppo WhatsApp «Funivia 🚠 26-27». Correzioni, informazioni in più o idee? <a href="https://wa.me/${FRANCO_TEL}?text=${encodeURIComponent('Ciao Franco, ti scrivo '+(pg?'per la pagina «'+pg+'» dei ':'per i ')+'Turni Faloria: ')}">Scrivimi su WhatsApp</a>.${pg?'':' Meteo a 2000 m: <a href="https://www.met.no/en" rel="noopener">MET Norway</a>.'}</p>`;
 const inSeason=k=>k>=FIRST&&k<=LAST;
 const val=(p,k)=>p.s[IDX[k]];
 const chipCls=c=>STD[c]?c:'X';
@@ -253,11 +255,17 @@ function source(k){
 function bar(title,href,label){return `<div class="bar"><a class="back" href="${href||'#'}" aria-label="${label||'Home'}">&#8249; ${label||'Home'}</a><h2>${esc(title)}</h2></div>`}
 function homeCard(label,k){
   const d=fromKey(k);
-  return `<a class="tile cal ${label==='Oggi'?'t0':'t1'}" href="#${label==='Oggi'?'oggi':'domani'}"><span class="ch"><span class="k"><span class="fx" data-f=".045" data-m="30">${label}</span></span></span><span class="cb"><span class="n">${d.getDate()}</span><span class="sub"><span class="fx" data-g="sub" data-f=".03" data-m="20">${WDL[d.getDay()]} <b>${MONS[d.getMonth()]}</b></span></span></span></a>`;
+  return `<a class="tile cal ${label==='Oggi'?'t0':'t1'}" href="#${label==='Oggi'?'oggi':'domani'}"><span class="ch"><span class="k"><span class="fx" data-f=".045" data-m="30">${label}</span></span></span><span class="cb"><span class="nr"><span class="tp" data-mt="min" data-k="${k}"></span><span class="n">${d.getDate()}</span><span class="tp" data-mt="max" data-k="${k}"></span></span><span class="sub"><span class="fx" data-g="sub" data-f=".03" data-m="20">${WDL[d.getDay()]} <b>${MONS[d.getMonth()]}</b></span></span></span></a>`;
 }
+let METEO=null;
+function paintMeteo(){
+  document.querySelectorAll('[data-mt]').forEach(el=>{const d=METEO&&METEO.days&&METEO.days[el.dataset.k],w=el.dataset.mt;
+    el.innerHTML=d&&Number.isFinite(d[w])?`${w}<b>${Math.round(d[w])+0}°</b>`:''});
+}
+function loadMeteo(){fetch('meteo.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){METEO=j;paintMeteo()}}).catch(()=>{})}
 function home(){
   const t=todayK(),tm=addDays(t,1);
-  document.body.classList.add('is-home');state.person=null;setTimeout(fitAll,0);
+  document.body.classList.add('is-home');state.person=null;setTimeout(fitAll,0);setTimeout(()=>{paintMeteo();loadMeteo()},0);
   $('#view').innerHTML=`<div class="hm"><h1><span class="fx" data-f=".07" data-m="64">Turni Funivia</span><br><span class="fx" data-f=".07" data-m="64">Faloria 2026/27</span></h1>
   <div class="tiles">${homeCard('Oggi',t)}${homeCard('Domani',tm)}</div>
   <a class="wide" href="#data"><span class="k"><span class="fx" data-f=".055" data-m="40">Cerca data</span></span><span class="k" aria-hidden="true">&#8250;</span></a>

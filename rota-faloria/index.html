@@ -294,8 +294,8 @@ function home(){
   document.body.classList.add('is-home');state.person=null;setTimeout(fitAll,0);
   $('#view').innerHTML=`<div class="hm"><h1><span class="fx" data-f=".07" data-m="64">Turni Funivia</span><br><span class="fx" data-f=".07" data-m="64">Faloria 2026/27</span></h1>
   <div class="tiles">${homeCard('Oggi',t)}${homeCard('Domani',tm)}</div>
-  <a class="wide" href="#data"><span class="k">Cerca data</span><span class="k" aria-hidden="true">&#8250;</span></a>
   <a class="mine" href="${meId()?'#turni':'#personale'}"><span class="k">Turni personali</span></a>
+  <a class="wide" href="#data"><span class="k">Cerca data</span><span class="k" aria-hidden="true">&#8250;</span></a>
   <a class="wide alt" href="#note"><span class="k">Note di servizio recenti</span><span class="k" aria-hidden="true">&#8250;</span></a>
   <div class="tiles t3">
    <a class="tile ctr" href="#contatti" aria-label="Contatti del personale"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8l8 2 4 12-6 4c3 7 8 12 15 15l4-6 12 4 2 8c0 4-4 7-8 7C30 54 10 34 10 15c0-4 3-7 7-7z"/></svg><span class="lab"><span class="fx" data-g="lab" data-f=".034" data-m="26">Contatti</span></span></a>

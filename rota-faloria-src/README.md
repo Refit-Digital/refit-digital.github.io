@@ -29,5 +29,5 @@ confrontando i dati prima e dopo; se non è cambiato niente, dirlo comunque in u
 
 ## Meteo nella home
 `meteo.py`, lanciato ogni 3 ore da `.github/workflows/meteo-faloria.yml`, scrive `rota-faloria/meteo.json`
-(min/max di oggi e domani a 2000 m). La pagina lo legge dallo stesso sito: nessun contatto con terzi dal telefono.
+(min/max e vento medio massimo per ogni giorno, Faloria a monte 2123 m; mostrati in home e nella pagina di ogni giorno). La pagina lo legge dallo stesso sito: nessun contatto con terzi dal telefono.
 Il bot fa commit su main: prima di modificare la pagina fare `git pull`.

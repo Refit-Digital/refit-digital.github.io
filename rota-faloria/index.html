@@ -23,7 +23,11 @@ body{background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-
 h1,h2,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.02;letter-spacing:.01em}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:10px}
-.app{max-width:560px;margin:0 auto;padding:16px max(4vw,16px) 28px}
+.app{max-width:560px;margin:0 auto;padding:16px max(4vw,16px) 28px}.mtl{position:absolute;left:0;right:0;top:100%;margin:0;text-align:center;color:var(--mut);font-size:11px;line-height:12px;white-space:nowrap}
+.wx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px;text-align:center;font-size:14px}
+.wx[hidden]{display:none}
+.wxv{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:4px 0;font-size:16px}
+.wx small{display:block;color:var(--mut);font-size:12px}
 .bar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin-bottom:6px}
 .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border-radius:22px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:600}
 .bar h2{margin:0;font-size:26px;text-transform:uppercase}
@@ -227,7 +231,7 @@ const FRANCO_TEL=D.ft;
 const ME_KEY='rf_me';
 const meId=()=>{const v=get(ME_KEY);return v&&P.some(p=>p.id===v)?v:null};
 const isMe=p=>p.id===meId();
-const sugg=pg=>`<p class="disc"><a href="privacy.html">Privacy</a> · Orari ricavati dal gruppo WhatsApp «Funivia 🚠 26-27». Correzioni, informazioni in più o idee? <a href="https://wa.me/${FRANCO_TEL}?text=${encodeURIComponent('Ciao Franco, ti scrivo '+(pg?'per la pagina «'+pg+'» dei ':'per i ')+'Turni Faloria: ')}">Scrivimi su WhatsApp</a>.${pg?'':' Meteo a 2000 m: <a href="https://www.met.no/en" rel="noopener">MET Norway</a>.'}</p>`;
+const sugg=pg=>`<p class="disc"><a href="privacy.html">Privacy</a> · Orari ricavati dal gruppo WhatsApp «Funivia 🚠 26-27». Correzioni, informazioni in più o idee? <a href="https://wa.me/${FRANCO_TEL}?text=${encodeURIComponent('Ciao Franco, ti scrivo '+(pg?'per la pagina «'+pg+'» dei ':'per i ')+'Turni Faloria: ')}">Scrivimi su WhatsApp</a>.${pg?'':' Previsione meteo Faloria a monte, 2123 m: <a href="https://www.met.no/en" rel="noopener">MET Norway</a>.'}</p>`;
 const inSeason=k=>k>=FIRST&&k<=LAST;
 const val=(p,k)=>p.s[IDX[k]];
 const chipCls=c=>STD[c]?c:'X';
@@ -258,7 +262,14 @@ function homeCard(label,k){
   return `<a class="tile cal ${label==='Oggi'?'t0':'t1'}" href="#${label==='Oggi'?'oggi':'domani'}"><span class="ch"><span class="k"><span class="fx" data-f=".045" data-m="30">${label}</span></span></span><span class="cb"><span class="nr"><span class="tp" data-mt="min" data-k="${k}"></span><span class="n">${d.getDate()}</span><span class="tp" data-mt="max" data-k="${k}"></span></span><span class="sub"><span class="fx" data-g="sub" data-f=".03" data-m="20">${WDL[d.getDay()]} <b>${MONS[d.getMonth()]}</b></span></span></span></a>`;
 }
 let METEO=null;
+function meteoCard(el){
+  const d=METEO&&METEO.days&&METEO.days[el.dataset.wx],ok=d&&['min','max','wind'].every(n=>Number.isFinite(d[n]));
+  el.hidden=!ok;if(!ok)return;
+  const u=new Date(METEO.updated).toLocaleString('it-IT',{timeZone:'Europe/Rome',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  el.innerHTML=`<b>Previsione Faloria a monte, 2123 m</b><span class="wxv"><span>min <b>${Math.round(d.min)+0}°</b></span><span>max <b>${Math.round(d.max)+0}°</b></span><span>vento fino a <b>${Math.round(d.wind)} km/h</b></span></span><small>Vento medio, raffiche escluse · aggiornato ${u} · <a href="https://www.met.no/en" rel="noopener">MET Norway</a></small>`;
+}
 function paintMeteo(){
+  document.querySelectorAll('[data-wx]').forEach(meteoCard);
   document.querySelectorAll('[data-mt]').forEach(el=>{const d=METEO&&METEO.days&&METEO.days[el.dataset.k],w=el.dataset.mt;
     el.innerHTML=d&&Number.isFinite(d[w])?`${w}<b>${Math.round(d[w])+0}°</b>`:''});
 }
@@ -267,7 +278,7 @@ function home(){
   const t=todayK(),tm=addDays(t,1);
   document.body.classList.add('is-home');state.person=null;setTimeout(fitAll,0);setTimeout(()=>{paintMeteo();loadMeteo()},0);
   $('#view').innerHTML=`<div class="hm"><h1><span class="fx" data-f=".07" data-m="64">Turni Funivia</span><br><span class="fx" data-f=".07" data-m="64">Faloria 2026/27</span></h1>
-  <div class="tiles">${homeCard('Oggi',t)}${homeCard('Domani',tm)}</div>
+  <div class="tiles" style="position:relative">${homeCard('Oggi',t)}${homeCard('Domani',tm)}<p class="mtl">Temperature previste al Faloria a monte, 2123 m</p></div>
   <a class="wide" href="#data"><span class="k"><span class="fx" data-f=".055" data-m="40">Cerca data</span></span><span class="k" aria-hidden="true">&#8250;</span></a>
   <a class="mine" href="${meId()?'#turni':'#personale'}"><span class="k"><span class="fx" data-f=".055" data-m="40">Turni personali</span></span></a>
   <a class="wide alt" href="#note"><span class="k"><span class="fx" data-f=".055" data-m="40">Note di servizio recenti</span></span><span class="k" aria-hidden="true">&#8250;</span></a>
@@ -294,6 +305,7 @@ function dayView(k,title){
     +(g.n.length?`<p class="note">Senza turno sul foglio: ${g.n.map(p=>esc(p.name)).join(', ')}.</p>`:'');
   }
   $('#view').innerHTML=(state.from==='turni'?bar(title,'#turni','Turni'):bar(title))+`<div class="dh"><button class="nav" id="pv" aria-label="Giorno prima"${inSeason(prev)?'':' disabled'}>&#8249;</button><div class="t"><span class="fx" data-f=".05" data-m="40">${long(k).charAt(0).toUpperCase()+long(k).slice(1)}</span></div><button class="nav" id="nx" aria-label="Giorno dopo"${inSeason(next)?'':' disabled'}>&#8250;</button></div>`+body+sugg(title);
+  $('#view .dh').insertAdjacentHTML('afterend','<div class="wx" data-wx="'+k+'" hidden></div>');paintMeteo();loadMeteo();
   const go=kk=>{if(inSeason(kk))dayView(kk,title)};
   $('#pv').onclick=()=>go(prev);$('#nx').onclick=()=>go(next);setTimeout(fitAll,0);
 }

@@ -200,6 +200,10 @@ li.nd{opacity:.55}
 .hm .tiles{justify-items:center;align-items:center}
 .hm .tiles>.tile{aspect-ratio:1/1;width:min(100%,21.5dvh);box-sizing:border-box;overflow:hidden}
 .hm .tiles.t3>.tile{width:min(100%,16dvh);padding:8px 10px}
+.nt.closing .chev{transform:none}
+.tile,.wide,.mine{transition:transform .14s ease}
+.tile:active,.wide:active,.mine:active{transform:scale(.975)}
+@media(prefers-reduced-motion:reduce){.tile:active,.wide:active,.mine:active{transform:none}}
 </style>
 </head>
 <body>
@@ -326,10 +330,27 @@ function dayView(k){
   const go=kk=>{if(inSeason(kk))dayView(kk)};
   $('#pv').onclick=()=>go(prev);$('#nx').onclick=()=>go(next);setTimeout(fitAll,0);
 }
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const EASE='cubic-bezier(.2,.7,.2,1)';
+function animNote(d){
+  const s=d.querySelector('summary'),body=d.querySelector('.nb2');let a=null;
+  s.addEventListener('click',e=>{
+    if(calm()||!d.animate)return;
+    e.preventDefault();
+    const opening=!d.open||d.classList.contains('closing'),from=d.offsetHeight;
+    if(a)a.cancel();
+    d.open=true;d.classList.toggle('closing',!opening);
+    const to=opening?d.offsetHeight:s.offsetHeight+d.offsetHeight-d.clientHeight;
+    a=d.animate({height:[from+'px',to+'px']},{duration:280,easing:EASE,fill:'forwards'});
+    body.animate({opacity:opening?[0,1]:[1,0]},{duration:opening?280:180,easing:'ease'});
+    a.onfinish=()=>{if(!opening){d.open=false;d.classList.remove('closing')}a.cancel();a=null};
+  });
+}
 function notes(arg){
   const N=(D.notes||[]).slice().sort((a,b)=>b.d.localeCompare(a.d));
   const ops=arg?N.map((n,i)=>(n.days||[]).includes(arg)?i:-1).filter(i=>i>=0):[],opn=ops.length?ops:[0];
   $('#view').innerHTML=bar('Note di servizio')+(N.length?N.map((n,i)=>`<details class="nt"${opn.includes(i)?' open':''}><summary><span><h3>${esc(n.t)}</h3><div class="dt">${esc(n.s)}</div></span><span class="chev" aria-hidden="true">&#8250;</span></summary><div class="nb2"><ul>${n.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>`).join(''):'<p class="note">Nessuna nota di servizio per ora.</p>')+sugg('Note di servizio');
+  $('#view').querySelectorAll('details.nt').forEach(animNote);
 }
 function fitTo(el,box,min,max){
   const cur=parseFloat(getComputedStyle(el).fontSize),w=el.getBoundingClientRect().width;if(!w||!cur)return;
@@ -467,7 +488,8 @@ function openSheet(id){
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 $('#view').addEventListener('click',e=>{const b=e.target.closest('[data-pid]');if(!b)return;if(location.hash==='#personale')seeShifts(b.dataset.pid);else openSheet(b.dataset.pid)});
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>{route();if(!calm()&&$('#view').animate)$('#view').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:220,easing:EASE})});
+document.addEventListener('touchstart',()=>{},{passive:true});
 let lastW=innerWidth;
 window.addEventListener('resize',()=>{const w=innerWidth;if(document.body.classList.contains('is-home')||w!==lastW)fitAll();lastW=w});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);

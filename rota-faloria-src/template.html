@@ -490,6 +490,21 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 $('#view').addEventListener('click',e=>{const b=e.target.closest('[data-pid]');if(!b)return;if(location.hash==='#personale')seeShifts(b.dataset.pid);else openSheet(b.dataset.pid)});
 window.addEventListener('hashchange',()=>{route();if(!calm()&&$('#view').animate)$('#view').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:220,easing:EASE})});
 document.addEventListener('touchstart',()=>{},{passive:true});
+/* swipe: giorno dopo/prima, mese dopo/prima */
+let sw=null;
+document.addEventListener('touchstart',e=>{const t=e.touches[0];
+  sw=e.touches.length===1&&!e.target.closest('.tabs,#sheet,#splash')&&t.clientX>24&&t.clientX<innerWidth-24?{x:t.clientX,y:t.clientY,at:Date.now()}:null},{passive:true});
+document.addEventListener('touchcancel',()=>{sw=null},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(!sw)return;const t=e.changedTouches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y,dt=Date.now()-sw.at;sw=null;
+  if(Math.abs(dx)<60||Math.abs(dx)<1.5*Math.abs(dy)||dt>700)return;
+  const dir=dx<0?1:-1;let els;
+  if(document.getElementById('pv')){const b=document.getElementById(dir>0?'nx':'pv');if(b.disabled)return;b.click();els=[$('#view')]}
+  else if(document.getElementById('tabs')){const tabs=document.getElementById('tabs'),bs=[...tabs.children],b=bs[bs.findIndex(x=>x.getAttribute('aria-pressed')==='true')+dir];if(!b)return;b.click();
+    tabs.scrollLeft+=b.getBoundingClientRect().left-tabs.getBoundingClientRect().left-(tabs.clientWidth-b.offsetWidth)/2;els=[$('#sum'),$('#list')]}
+  else return;
+  if(!calm())els.forEach(el=>el.animate&&el.animate([{opacity:0,transform:`translateX(${dir*28}px)`},{opacity:1,transform:'none'}],{duration:220,easing:EASE}));
+},{passive:true});
 let lastW=innerWidth;
 window.addEventListener('resize',()=>{const w=innerWidth;if(document.body.classList.contains('is-home')||w!==lastW)fitAll();lastW=w});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);

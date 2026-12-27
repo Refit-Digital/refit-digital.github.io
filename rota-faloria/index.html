@@ -25,7 +25,7 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:10px}
 .app{max-width:560px;margin:0 auto;padding:16px max(4vw,16px) 28px}.mtl{position:absolute;left:0;right:0;top:100%;margin:0;text-align:center;color:var(--mut);font-size:11px;line-height:12px;white-space:nowrap}
 .wx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px;text-align:center;font-size:14px}
-.wx[hidden]{display:none}.sky{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 2px;font-size:20px}.sky svg{width:56px;height:56px;flex:none}
+.wx[hidden]{display:none}.wx:not([hidden]){display:flex;align-items:center;gap:12px}.wx>div{flex:1;min-width:0}.sky{width:64px;height:64px;flex:none}
 .wxv{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:4px 0;font-size:16px}
 .wx small{display:block;color:var(--mut);font-size:12px}
 .bar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin-bottom:6px}
@@ -267,7 +267,7 @@ function meteoCard(el){
   const d=METEO&&METEO.days&&METEO.days[el.dataset.wx],ok=d&&['min','max','wind'].every(n=>Number.isFinite(d[n]));
   el.hidden=!ok;if(!ok)return;
   const u=new Date(METEO.updated).toLocaleString('it-IT',{timeZone:'Europe/Rome',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-  el.innerHTML=`<b>Previsione Faloria a monte, 2123 m</b>${SKY[d.sky]?`<span class="sky"><svg viewBox="0 0 64 64" aria-hidden="true">${SKY[d.sky][1]}</svg><b>${SKY[d.sky][0]}</b></span>`:''}<span class="wxv"><span>min <b>${Math.round(d.min)+0}°</b></span><span>max <b>${Math.round(d.max)+0}°</b></span><span>vento fino a <b>${Math.round(d.wind)} km/h</b></span></span><small>Vento medio, raffiche escluse · aggiornato ${u} · <a href="https://www.met.no/en" rel="noopener">MET Norway</a></small>`;
+  el.innerHTML=`${SKY[d.sky]?`<svg class="sky" viewBox="0 0 64 64" role="img" aria-label="${SKY[d.sky][0]}">${SKY[d.sky][1]}</svg>`:''}<div><b>Faloria a monte, 2123&nbsp;m</b><span class="wxv"><span>min <b>${Math.round(d.min)+0}°</b></span><span>max <b>${Math.round(d.max)+0}°</b></span><span>vento fino a <b>${Math.round(d.wind)} km/h</b></span></span><small>Previsione · vento medio, raffiche escluse · aggiornata ${u} · <a href="https://www.met.no/en" rel="noopener">MET Norway</a></small></div>`;
 }
 function paintMeteo(){
   document.querySelectorAll('[data-wx]').forEach(meteoCard);

@@ -204,6 +204,7 @@ li.nd{opacity:.55}
 .tile,.wide,.mine{transition:transform .14s ease}
 .tile:active,.wide:active,.mine:active{transform:scale(.975)}
 @media(prefers-reduced-motion:reduce){.tile:active,.wide:active,.mine:active{transform:none}}
+#view:has(#pv),#view:has(#list){touch-action:pan-y pinch-zoom}
 </style>
 </head>
 <body>
@@ -490,21 +491,65 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 $('#view').addEventListener('click',e=>{const b=e.target.closest('[data-pid]');if(!b)return;if(location.hash==='#personale')seeShifts(b.dataset.pid);else openSheet(b.dataset.pid)});
 window.addEventListener('hashchange',()=>{route();if(!calm()&&$('#view').animate)$('#view').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:220,easing:EASE})});
 document.addEventListener('touchstart',()=>{},{passive:true});
-/* swipe: giorno dopo/prima, mese dopo/prima */
-let sw=null;
-document.addEventListener('touchstart',e=>{const t=e.touches[0];
-  sw=e.touches.length===1&&!e.target.closest('.tabs,#sheet,#splash')&&t.clientX>24&&t.clientX<innerWidth-24?{x:t.clientX,y:t.clientY,at:Date.now()}:null},{passive:true});
-document.addEventListener('touchcancel',()=>{sw=null},{passive:true});
-document.addEventListener('touchend',e=>{
-  if(!sw)return;const t=e.changedTouches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y,dt=Date.now()-sw.at;sw=null;
-  if(Math.abs(dx)<60||Math.abs(dx)<1.5*Math.abs(dy)||dt>700)return;
-  const dir=dx<0?1:-1;let els;
-  if(document.getElementById('pv')){const b=document.getElementById(dir>0?'nx':'pv');if(b.disabled)return;b.click();els=[$('#view')]}
-  else if(document.getElementById('tabs')){const tabs=document.getElementById('tabs'),bs=[...tabs.children],b=bs[bs.findIndex(x=>x.getAttribute('aria-pressed')==='true')+dir];if(!b)return;b.click();
-    tabs.scrollLeft+=b.getBoundingClientRect().left-tabs.getBoundingClientRect().left-(tabs.clientWidth-b.offsetWidth)/2;els=[$('#sum'),$('#list')]}
-  else return;
-  if(!calm())els.forEach(el=>el.animate&&el.animate([{opacity:0,transform:`translateX(${dir*28}px)`},{opacity:1,transform:'none'}],{duration:220,easing:EASE}));
+/* swipe: la pagina segue il dito (giorno dopo/prima, mese dopo/prima) */
+let sw=null,swBusy=false;
+const paneEls=()=>document.getElementById('pv')?[...$('#view').children].filter(e=>!e.classList.contains('bar')):document.getElementById('list')?[$('#sum'),$('#list')]:null;
+function swStep(dir){
+  if(document.getElementById('pv')){const b=document.getElementById(dir>0?'nx':'pv');if(b.disabled)return false;b.click();return true}
+  const tabs=document.getElementById('tabs'),bs=[...tabs.children],b=bs[bs.findIndex(x=>x.getAttribute('aria-pressed')==='true')+dir];if(!b)return false;b.click();
+  tabs.scrollLeft+=b.getBoundingClientRect().left-tabs.getBoundingClientRect().left-(tabs.clientWidth-b.offsetWidth)/2;return true;
+}
+function swStart(dir){
+  const v=$('#view'),els=paneEls(),r=els[0].getBoundingClientRect(),vr=v.getBoundingClientRect();
+  const ghost=document.createElement('div');ghost.setAttribute('aria-hidden','true');
+  ghost.style.cssText=`position:absolute;left:${vr.left+scrollX}px;top:${r.top+scrollY}px;width:${vr.width}px;pointer-events:none;display:flow-root`;
+  els.forEach(e=>ghost.appendChild(e.cloneNode(true)));
+  v.style.minHeight=v.offsetHeight+'px';
+  const moved=swStep(dir);
+  if(moved)v.after(ghost);
+  return {dir,ghost:moved?ghost:null,w:vr.width+24};
+}
+function swPlace(p,dx){
+  if(!p.ghost){paneEls().forEach(e=>e.style.transform=`translateX(${dx*.25}px)`);return}
+  dx=p.dir>0?Math.max(-p.w,Math.min(0,dx)):Math.min(p.w,Math.max(0,dx));
+  p.ghost.style.transform=`translateX(${dx}px)`;paneEls().forEach(e=>e.style.transform=`translateX(${dx+p.dir*p.w}px)`);p.x=dx;
+}
+function swEnd(p,dx,go){
+  swBusy=true;go=go&&!!p.ghost;
+  const to=go?-p.dir*p.w:0,from=p.ghost?(p.x||0):dx*.25,o={duration:calm()?0:220,easing:EASE,fill:'forwards'};
+  const move=(el,a,b)=>el.animate([{transform:`translateX(${a}px)`},{transform:`translateX(${b}px)`}],o);
+  const anims=paneEls().map(e=>move(e,p.ghost?from+p.dir*p.w:from,p.ghost?to+p.dir*p.w:0));
+  if(p.ghost)anims.push(move(p.ghost,from,to));
+  Promise.all(anims.map(a=>a.finished)).catch(()=>{}).then(()=>{
+    if(p.ghost){if(!go)swStep(-p.dir);p.ghost.remove()}
+    anims.forEach(a=>a.cancel());(paneEls()||[]).forEach(e=>e.style.transform='');$('#view').style.minHeight='';swBusy=false;
+  });
+}
+document.addEventListener('touchstart',e=>{
+  if(swBusy)return;const t=e.touches[0];
+  sw=e.touches.length===1&&paneEls()&&!e.target.closest('.tabs,.bar,#sheet,#splash')&&t.clientX>24&&t.clientX<innerWidth-24?{x:t.clientX,y:t.clientY,lx:t.clientX,lt:e.timeStamp,v:0,p:null}:null;
+  if(!sw)return;const el=e.target,on=sw;
+  const end=ev=>{el.removeEventListener('touchmove',swMove);el.removeEventListener('touchend',end);el.removeEventListener('touchcancel',end);if(sw===on||!sw)swRelease(ev,ev.type==='touchcancel')};
+  el.addEventListener('touchmove',swMove,{passive:false});el.addEventListener('touchend',end,{passive:true});el.addEventListener('touchcancel',end,{passive:true});
 },{passive:true});
+function swMove(e){
+  if(!sw)return;const t=e.touches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;
+  if(!sw.p){
+    if(e.touches.length>1){sw=null;return}
+    if(Math.abs(dx)<8&&Math.abs(dy)<8)return;
+    if(Math.abs(dx)<1.2*Math.abs(dy)){sw=null;return}
+    sw.p=swStart(dx<0?1:-1);
+  }
+  if(e.cancelable)e.preventDefault();
+  if(e.timeStamp>sw.lt){sw.v=(t.clientX-sw.lx)/(e.timeStamp-sw.lt);sw.lx=t.clientX;sw.lt=e.timeStamp}
+  if(!calm())swPlace(sw.p,dx);else sw.p.x=0;
+}
+function swRelease(e,cancel){
+  if(!sw)return;const s=sw;sw=null;if(!s.p)return;
+  const t=e.changedTouches[0],dx=t.clientX-s.x,d=s.p.dir;
+  const flick=-d*s.v>.35&&e.timeStamp-s.lt<120,back=d*s.v>.35;
+  swEnd(s.p,dx,!cancel&&-d*dx>24&&!back&&(flick||-d*dx>s.p.w*.3));
+}
 let lastW=innerWidth;
 window.addEventListener('resize',()=>{const w=innerWidth;if(document.body.classList.contains('is-home')||w!==lastW)fitAll();lastW=w});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);

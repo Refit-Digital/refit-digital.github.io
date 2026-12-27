@@ -1,7 +1,7 @@
 name: Meteo Faloria
 on:
   schedule:
-    - cron: '23 */3 * * *'
+    - cron: '7,37 * * * *'
   workflow_dispatch:
   push:
     paths: ['rota-faloria-src/meteo.py', '.github/workflows/meteo-faloria.yml']

@@ -28,6 +28,7 @@ Nella risposta dire sempre a Franco se è cambiato qualcosa nei suoi turni (nel 
 confrontando i dati prima e dopo; se non è cambiato niente, dirlo comunque in una riga.
 
 ## Meteo nelle pagine dei giorni
-`meteo.py`, lanciato ogni 3 ore da `.github/workflows/meteo-faloria.yml`, scrive `rota-faloria/meteo.json`
-(min/max e vento medio massimo per ogni giorno, Faloria a monte 2123 m; mostrati solo nella pagina di ogni giorno, non in home). La pagina lo legge dallo stesso sito: nessun contatto con terzi dal telefono.
+`meteo.py`, lanciato ogni 30 minuti da `.github/workflows/meteo-faloria.yml`, scrive `rota-faloria/meteo.json` da ARPAV:
+misure della stazione Faloria (0047, 2235 m) e previsione Dolomiti Meteo a 2000 m. Non usare MET Norway: il
+27/12/2026 alle 07:00 dava -6 con 5 gradi misurati. La pagina legge il file dallo stesso sito: nessun contatto con terzi.
 Il bot fa commit su main: prima di modificare la pagina fare `git pull`.

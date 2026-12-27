@@ -259,7 +259,8 @@ function groups(k){
 }
 function nextShift(p,from){for(let i=IDX[from]!==undefined?IDX[from]:0;i<DAYS.length;i++){const v=p.s[i];if(v&&v[0]!=='R')return i}return -1}
 function source(k){
-  if(k>='2027-01-13')return 'Turni provvisori dal foglio del 24 novembre: possono cambiare.';
+  if(k>='2027-01-19')return 'Turni provvisori dal foglio del 24 novembre: possono cambiare.';
+  if(k>='2027-01-12')return 'Aggiornamento turni del 27 dicembre.';
   if(k>'2026-12-31')return 'Aggiornamento turni del 20 dicembre.';
   if(k>'2026-12-25')return 'Aggiornamento turni del 26 dicembre.';
   if(k>'2026-12-23')return 'Aggiornamento turni del 25 dicembre.';
@@ -397,7 +398,7 @@ function personalView(){
     pass=`<div class="pass"><div class="lab">${isT?'Oggi lavori':(from===FIRST&&t<FIRST?'Primo giorno di lavoro':'Prossimo turno')}</div><div class="code">${esc(v[0])}</div><div><div class="when">${long(k)}</div><div class="hrs">${v[0] in STD?(v[3]||STD[v[0]][0]):esc(OTH[v[0]]||v[0])}</div><div>${esc(v[0] in STD?STD[v[0]][1]:(OTH[v[0]]||''))}${v[1]?' · '+fh(v[1])+' h':''}</div></div><div class="after">Poi: ${after.join(' · ')||'nessun altro turno'}</div></div>`}
   const ms=[...new Set(DAYS.map(d=>d.slice(0,7)))];
   const cur=t.slice(0,7);let mk=ms.includes(cur)?cur:ms[0];const back=state.pk;state.pk=null;if(back&&ms.includes(back.slice(0,7)))mk=back.slice(0,7);
-  $('#view').innerHTML=bar('I miei turni','#personale','Cambia')+`<div class="nm rc-${p.role}" style="margin-top:8px;font-size:21px"><span>${esc(p.name)}</span> <span style="color:var(--mut);font-weight:500;font-size:15px">\u00b7 ${ROLES[p.role]}</span></div>${pass}<div class="tabs" id="tabs" role="toolbar" aria-label="Mese">${ms.map(m=>{const mo=+m.split('-')[1];return `<button type="button" data-k="${m}" aria-pressed="false">${MON[mo-1][0].toUpperCase()+MON[mo-1].slice(1)}</button>`}).join('')}</div><div class="sum" id="sum"></div><ol id="list"></ol><p class="note" style="margin-top:12px">${esc(source(from))} Dopo il 12 gennaio i turni vengono ancora dal foglio del 24 novembre. In caso di dubbio vale il foglio originale.</p>`+sugg('Turni di '+p.name);
+  $('#view').innerHTML=bar('I miei turni','#personale','Cambia')+`<div class="nm rc-${p.role}" style="margin-top:8px;font-size:21px"><span>${esc(p.name)}</span> <span style="color:var(--mut);font-weight:500;font-size:15px">\u00b7 ${ROLES[p.role]}</span></div>${pass}<div class="tabs" id="tabs" role="toolbar" aria-label="Mese">${ms.map(m=>{const mo=+m.split('-')[1];return `<button type="button" data-k="${m}" aria-pressed="false">${MON[mo-1][0].toUpperCase()+MON[mo-1].slice(1)}</button>`}).join('')}</div><div class="sum" id="sum"></div><ol id="list"></ol><p class="note" style="margin-top:12px">${esc(source(from))} Dopo il 18 gennaio i turni vengono ancora dal foglio del 24 novembre. In caso di dubbio vale il foglio originale.</p>`+sugg('Turni di '+p.name);
   const show=m=>{
     document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===m));
     const ds=DAYS.filter(d=>d.startsWith(m));let work=0,rest=0,hrs=0;

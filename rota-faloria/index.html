@@ -28,6 +28,10 @@ a{color:inherit}
 .wx[hidden]{display:none}.wxf{display:flex;align-items:center;gap:12px}.wxf>div{flex:1;min-width:0}.wx p{margin:0}.wx .wxn{padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}.wx .wxl{margin:8px 0 4px}.sky{width:64px;height:64px;flex:none}
 .wxv{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:4px 0;font-size:16px}
 .wx small{display:block;color:var(--mut);font-size:12px}
+.tiles.t3{grid-template-columns:repeat(3,1fr);gap:10px}.t3 .tile{min-width:0;padding-left:4px;padding-right:4px}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:15px;line-height:1.4}
+.cd h3{margin:0 0 8px;font-size:20px;text-transform:uppercase}.cd p{margin:0 0 6px}.cd small{display:block;color:var(--mut);font-size:12px}.cd .sky{float:right;width:48px;height:48px;margin:0 0 4px 8px}
+.cd .kv{display:flex;justify-content:space-between;gap:10px}.cl{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-weight:600}.cd h3+.cl{border-top:0}
 .bar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin-bottom:6px}
 .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border-radius:22px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:600}
 .bar h2{margin:0;font-size:26px;text-transform:uppercase}
@@ -289,9 +293,10 @@ function home(){
   <a class="wide" href="#data"><span class="k"><span class="fx" data-f=".055" data-m="40">Cerca data</span></span><span class="k" aria-hidden="true">&#8250;</span></a>
   <a class="mine" href="${meId()?'#turni':'#personale'}"><span class="k"><span class="fx" data-f=".055" data-m="40">Turni personali</span></span></a>
   <a class="wide alt" href="#note"><span class="k"><span class="fx" data-f=".055" data-m="40">Note di servizio recenti</span></span><span class="k" aria-hidden="true">&#8250;</span></a>
-  <div class="tiles">
+  <div class="tiles t3">
    <a class="tile ctr" href="#contatti" aria-label="Contatti del personale"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8l8 2 4 12-6 4c3 7 8 12 15 15l4-6 12 4 2 8c0 4-4 7-8 7C30 54 10 34 10 15c0-4 3-7 7-7z"/></svg><span class="lab"><span class="fx" data-f=".034" data-m="26">Contatti</span></span></a>
    <a class="tile ctr" href="#raccolta" aria-label="Raccolta"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 6v22M14 20l8 8 8-8M6 26v18M38 26v18M38 32h10l10 10v2M6 44h5M21 44h20M51 44h7"/><circle cx="16" cy="46" r="5"/><circle cx="46" cy="46" r="5"/></svg><span class="lab"><span class="fx" data-f=".034" data-m="26">Raccolta</span></span></a>
+   <a class="tile ctr" href="#condizioni" aria-label="Condizioni meteo e webcam"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 50a10 10 0 010-20 14 14 0 0127-1 10.5 10.5 0 011 21zM24 17a12 12 0 0117-6M44 4v1M55 10l-1 1M58 22h-1"/></svg><span class="lab"><span class="fx" data-f=".034" data-m="26">Condizioni</span></span></a>
   </div>
   ${sugg()}</div>`;
 }
@@ -399,6 +404,35 @@ function trash(){
   <div class="legend">${Object.keys(BIN).map(b=>`<span><span class="bin ${BIN[b][0]}">${b}</span>${BIN[b][1]}</span>`).join('')}</div>
   <ul class="tw">${items.map(k=>{const d=fromKey(k),l=ZC[d.getDay()];return `<li class="${k===tm?'nx':''}"><div class="wd">${WDL[d.getDay()]}<small>${d.getDate()} ${MONS[d.getMonth()]}</small></div><div>${l.length?`<span class="bins">${l.map(b=>`<span class="bin ${BIN[b][0]}" title="${BIN[b][1]}">${b}</span>`).join('')}</span>`:'<span class="none">nessuna raccolta</span>'}${k===tm?'<span class="badge">domani</span>':''}</div></li>`}).join('')}</ul>`+sugg('Raccolta');
 }
+function conditions(){
+  const M=METEO||{},n=M.now,B=M.bulletin,num=v=>Math.round(v)+0,has=v=>Number.isFinite(v);
+  const hm=s=>new Date(s).toLocaleString('it-IT',{timeZone:'Europe/Rome',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  const card=(t,body)=>`<section class="cd"><h3>${t}</h3>${body}</section>`;
+  const row=(a,b)=>`<p class="kv"><span>${a}</span><b>${b}</b></p>`;
+  const link=(u,t)=>`<a class="cl" href="${u}" target="_blank" rel="noopener">${t}<span aria-hidden="true">&#8250;</span></a>`;
+  let h=bar('Condizioni');
+  if(n){const dir=has(n.dir)?' da '+['N','NE','E','SE','S','SO','O','NO'][Math.round(n.dir/45)%8]:'';
+    h+=card('Misure al Faloria, 2235&nbsp;m',(Date.now()-new Date(n.at)>3*3600e3?'<p><b>Attenzione: misura non recente.</b></p>':'')
+      +row('Temperatura',num(n.t)+'°')+(has(n.wind)?row('Vento',n.wind+' km/h'+dir):'')+(has(n.hum)?row('Umidità',num(n.hum)+'%'):'')
+      +(has(n.tmin)?row('Oggi finora, min e max',num(n.tmin)+'° / '+num(n.tmax)+'°'):'')+(has(n.wmax)?row('Vento massimo di oggi',n.wmax+' km/h'):'')
+      +(has(n.rain)?row('Precipitazioni di oggi',fh(n.rain)+' mm'):'')+`<small>Rilevate ${hm(n.at)}. Dati non validati; il vento è la media, non la raffica.</small>`)}
+  if(B){
+    if(B.warning.length)h+=card('Avvisi',B.warning.map(t=>`<p>${esc(t)}</p>`).join(''));
+    B.days.forEach(d=>{const x=M.days&&M.days[d.k],t=long(d.k);
+      h+=card(t[0].toUpperCase()+t.slice(1),(x&&SKY[x.sky]?`<svg class="sky" viewBox="0 0 64 64" role="img" aria-label="${SKY[x.sky][0]}">${SKY[x.sky][1]}</svg>`:'')
+        +d.text.map(line=>{const i=line.indexOf(':');return i>0&&i<25?`<p><b>${esc(line.slice(0,i))}:</b>${esc(line.slice(i+1))}</p>`:`<p>${esc(line)}</p>`}).join('')
+        +(d.zero?row('Zero termico',esc(d.zero)+' m'):''))});
+    if(B.general.length)h+=card('Evoluzione generale',B.general.map(t=>`<p>${esc(t)}</p>`).join(''));
+    h+=`<p class="note">Bollettino «Dolomiti Meteo» del ${esc(M.issued||'')}.</p>`;
+  }
+  if(!n&&!B)h+='<p class="note">Meteo non disponibile in questo momento.</p>';
+  const W='https://webcam.faloriacristallo.it/img/';
+  h+=card('Webcam',link('https://cortina.panomax.com/faloria','360° al rifugio Faloria')+link(W+'precfaloria.jpg','Cortina dal Faloria')+link(W+'precbigontina.jpg','Monte Cristallo')
+    +link(W+'precpistatondi.jpg','Tondi e Pomagagnon')+link(W+'vitelli.jpg','Pista Vitelli e Tre Croci')+link(W+'pnera.jpg','Punta Nera')+link(W+'padeon.jpg','Padeon, verso il Pelmo')
+    +link(W+'sonforca.jpg','Son Forca')+link('https://faloriacristallo.it/webcam-inverno/','Pagina webcam del Faloria'));
+  h+=card('Altro',link('https://meteo.arpa.veneto.it/?page=DM','Bollettino ARPAV completo')+link('https://meteo.arpa.veneto.it/?page=NVbeta&zona=DOLOMITI','Neve e valanghe, ARPAV'));
+  $('#view').innerHTML=h+'<p class="disc">Dati <a href="https://www.arpa.veneto.it" target="_blank" rel="noopener">ARPAV</a>, CC BY 4.0.</p>'+sugg('Condizioni');
+}
 function route(){
   const sp=document.getElementById('splash');if(sp)sp.remove();
   const hh=(location.hash||'').replace('#','').split('/'),h=hh[0],arg=hh[1];window.scrollTo(0,0);closeSheet();document.body.classList.remove('is-home');if(h!=='giorno'&&h!=='turni')state.from=null;
@@ -411,6 +445,7 @@ function route(){
   else if(h==='note')notes(arg);
   else if(h==='contatti')contacts();
   else if(h==='raccolta'||h==='spazzature')trash();
+  else if(h==='condizioni'){conditions();fetch('meteo.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&location.hash==='#condizioni'&&(!METEO||j.updated!==METEO.updated)){METEO=j;conditions()}}).catch(()=>{})}
   else home();
 }
 function closeSheet(){const o=document.getElementById('sheet');if(o)o.remove()}

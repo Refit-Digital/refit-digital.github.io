@@ -35,7 +35,30 @@ def station(root):
     t=series.get('TEMP') or {}
     if not t: return None
     at=max(t); wind=(series.get('VVENTO') or {}).get(at)
-    return {'t':t[at],'wind':None if wind is None else round(wind*3.6),'at':at.astimezone(ROME).isoformat(timespec='minutes')}
+    def last(n): return (series.get(n) or {}).get(at)
+    today=datetime.now(ROME).date()
+    def todays(n): return [v for k,v in (series.get(n) or {}).items() if k.astimezone(ROME).date()==today]
+    out={'t':t[at],'wind':None if wind is None else round(wind*3.6),'at':at.astimezone(ROME).isoformat(timespec='minutes'),
+         'dir':last('DVENTO'),'hum':last('UMID')}
+    if todays('TEMP'): out['tmin'],out['tmax']=min(todays('TEMP')),max(todays('TEMP'))
+    if todays('VVENTO'): out['wmax']=round(max(todays('VVENTO'))*3.6)
+    if todays('PREC'): out['rain']=round(sum(todays('PREC')),1)
+    return out
+
+def plain(text):
+    t=re.sub(r'<br\s*/?>','\n',text or '',flags=re.I)
+    t=html.unescape(re.sub(r'<[^>]+>','',t))
+    lines=[' '.join(x.split()) for x in t.split('\n')]
+    return [x for x in lines if x and not re.fullmatch(r'([A-Z]\.){1,4}',x)]
+
+def bulletin(root,today):
+    bul=next(b for b in root.iter('bollettino') if b.get('bollettinoid')=='DM')
+    zero={iso(p.get('data',''),today):(p.text or '').strip() for p in bul.iter('previsione') if p.get('data')}
+    days=[]
+    for g in bul.findall('giorno'):
+        k=iso(g.get('data',''),today)
+        if k and k>=str(today): days.append({'k':k,'text':plain(g.findtext('text')),'zero':zero.get(k)})
+    return {'general':plain(bul.findtext('evoluzionegenerale')),'warning':plain(bul.findtext('avviso'))+plain(bul.findtext('fenomeniparticolari')),'days':days}
 
 def sky_of(text):
     t=text.lower()
@@ -85,7 +108,9 @@ if __name__=='__main__':
     today=datetime.now(ROME).date(); ok=False
     try: out['now']=station(fetch(STATION)); ok=True
     except Exception as e: print('station:',e)
-    try: out['days'],out['issued']=forecast(fetch(BULLETIN),today); ok=True
+    try:
+        root=fetch(BULLETIN)
+        out['days'],out['issued']=forecast(root,today); out['bulletin']=bulletin(root,today); ok=True
     except Exception as e: print('bulletin:',e)
     if not ok: raise SystemExit('no ARPAV data')
     out['updated']=datetime.now(timezone.utc).isoformat(timespec='minutes')

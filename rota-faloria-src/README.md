@@ -27,7 +27,7 @@ Gli orari cambiati hanno nota "Orario cambiato: nota di servizio" e l'orario esa
 Nella risposta dire sempre a Franco se è cambiato qualcosa nei suoi turni (nel foglio è "Siorpais", id `francesco-siorpais`),
 confrontando i dati prima e dopo; se non è cambiato niente, dirlo comunque in una riga.
 
-## Meteo nella home
+## Meteo nelle pagine dei giorni
 `meteo.py`, lanciato ogni 3 ore da `.github/workflows/meteo-faloria.yml`, scrive `rota-faloria/meteo.json`
-(min/max e vento medio massimo per ogni giorno, Faloria a monte 2123 m; mostrati in home e nella pagina di ogni giorno). La pagina lo legge dallo stesso sito: nessun contatto con terzi dal telefono.
+(min/max e vento medio massimo per ogni giorno, Faloria a monte 2123 m; mostrati solo nella pagina di ogni giorno, non in home). La pagina lo legge dallo stesso sito: nessun contatto con terzi dal telefono.
 Il bot fa commit su main: prima di modificare la pagina fare `git pull`.

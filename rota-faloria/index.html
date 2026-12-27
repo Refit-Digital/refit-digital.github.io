@@ -128,7 +128,7 @@ li.nd{opacity:.55}
 .legend{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px 4px;margin:0 0 10px}.legend>span{display:inline-flex;align-items:center;gap:5px;font-size:min(13.5px,3.5vw);white-space:nowrap}.legend .bin{min-width:24px;height:22px;padding:0 4px;font-size:13px;border-radius:5px 5px 8px 8px}
 .is-home .app{height:100dvh;display:flex;flex-direction:column;padding-top:14px;padding-bottom:10px}
 .is-home #view{flex:1;min-height:0;display:flex;flex-direction:column}
-.hm{flex:1;min-height:0;display:grid;grid-template-rows:auto 1.1fr auto auto auto 1.1fr auto;gap:12px}
+.hm{flex:1;min-height:0;display:grid;grid-template-rows:repeat(7,auto);align-content:space-between;gap:10px}
 .hm h1{margin:0;font-size:min(10vw,5.2dvh);align-self:end}
 .hm .tiles{margin:0;min-height:0;gap:12px}
 .hm .tile{padding:12px 14px;min-height:0;border-radius:22px}.hm .tile.cal{padding:0}
@@ -164,7 +164,7 @@ li.nd{opacity:.55}
 .is-home .foot{margin-top:6px}
 .hm .disc{margin:0}
 .note.svc{border-left:4px solid var(--acc)}.nl{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.wide.alt{background:var(--ink);color:var(--bg)}.hm .wide.alt .k{font-size:clamp(18px,min(3.8dvh,6.2vw),30px)}
+.wide.alt{background:var(--ink);color:var(--bg)}
 .nt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
 .nt{padding:0;overflow:hidden}
 .nt summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:12px 16px;cursor:pointer;list-style:none}
@@ -196,6 +196,10 @@ li.nd{opacity:.55}
 .lock button:disabled{opacity:.6}
 .lock .lerr{color:#c0392b;font-weight:600;min-height:1.2em}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hm .wide .k,.hm .mine .k{font-size:min(7vw,3.8dvh,30px);white-space:nowrap}
+.hm .tiles{justify-items:center;align-items:center}
+.hm .tiles>.tile{aspect-ratio:1/1;width:min(100%,21.5dvh);box-sizing:border-box;overflow:hidden}
+.hm .tiles.t3>.tile{width:min(100%,16dvh);padding:8px 10px}
 </style>
 </head>
 <body>
@@ -290,13 +294,13 @@ function home(){
   document.body.classList.add('is-home');state.person=null;setTimeout(fitAll,0);
   $('#view').innerHTML=`<div class="hm"><h1><span class="fx" data-f=".07" data-m="64">Turni Funivia</span><br><span class="fx" data-f=".07" data-m="64">Faloria 2026/27</span></h1>
   <div class="tiles">${homeCard('Oggi',t)}${homeCard('Domani',tm)}</div>
-  <a class="wide" href="#data"><span class="k"><span class="fx" data-f=".055" data-m="40">Cerca data</span></span><span class="k" aria-hidden="true">&#8250;</span></a>
-  <a class="mine" href="${meId()?'#turni':'#personale'}"><span class="k"><span class="fx" data-f=".055" data-m="40">Turni personali</span></span></a>
-  <a class="wide alt" href="#note"><span class="k"><span class="fx" data-f=".055" data-m="40">Note di servizio recenti</span></span><span class="k" aria-hidden="true">&#8250;</span></a>
+  <a class="wide" href="#data"><span class="k">Cerca data</span><span class="k" aria-hidden="true">&#8250;</span></a>
+  <a class="mine" href="${meId()?'#turni':'#personale'}"><span class="k">Turni personali</span></a>
+  <a class="wide alt" href="#note"><span class="k">Note di servizio recenti</span><span class="k" aria-hidden="true">&#8250;</span></a>
   <div class="tiles t3">
-   <a class="tile ctr" href="#contatti" aria-label="Contatti del personale"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8l8 2 4 12-6 4c3 7 8 12 15 15l4-6 12 4 2 8c0 4-4 7-8 7C30 54 10 34 10 15c0-4 3-7 7-7z"/></svg><span class="lab"><span class="fx" data-f=".034" data-m="26">Contatti</span></span></a>
-   <a class="tile ctr" href="#raccolta" aria-label="Raccolta"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 6v22M14 20l8 8 8-8M6 26v18M38 26v18M38 32h10l10 10v2M6 44h5M21 44h20M51 44h7"/><circle cx="16" cy="46" r="5"/><circle cx="46" cy="46" r="5"/></svg><span class="lab"><span class="fx" data-f=".034" data-m="26">Raccolta</span></span></a>
-   <a class="tile ctr" href="#condizioni" aria-label="Condizioni meteo e webcam"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 50a10 10 0 010-20 14 14 0 0127-1 10.5 10.5 0 011 21zM24 17a12 12 0 0117-6M44 4v1M55 10l-1 1M58 22h-1"/></svg><span class="lab"><span class="fx" data-f=".034" data-m="26">Condizioni</span></span></a>
+   <a class="tile ctr" href="#contatti" aria-label="Contatti del personale"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8l8 2 4 12-6 4c3 7 8 12 15 15l4-6 12 4 2 8c0 4-4 7-8 7C30 54 10 34 10 15c0-4 3-7 7-7z"/></svg><span class="lab"><span class="fx" data-g="lab" data-f=".034" data-m="26">Contatti</span></span></a>
+   <a class="tile ctr" href="#raccolta" aria-label="Raccolta"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 6v22M14 20l8 8 8-8M6 26v18M38 26v18M38 32h10l10 10v2M6 44h5M21 44h20M51 44h7"/><circle cx="16" cy="46" r="5"/><circle cx="46" cy="46" r="5"/></svg><span class="lab"><span class="fx" data-g="lab" data-f=".034" data-m="26">Raccolta</span></span></a>
+   <a class="tile ctr" href="#condizioni" aria-label="Condizioni meteo e webcam"><svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 50a10 10 0 010-20 14 14 0 0127-1 10.5 10.5 0 011 21zM24 17a12 12 0 0117-6M44 4v1M55 10l-1 1M58 22h-1"/></svg><span class="lab"><span class="fx" data-g="lab" data-f=".034" data-m="26">Condizioni</span></span></a>
   </div>
   ${sugg()}</div>`;
 }

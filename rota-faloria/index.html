@@ -276,7 +276,7 @@ function meteoCard(el){
   const fresh=n&&k===todayK()&&Date.now()-new Date(n.at)<3*3600e3;
   const icon=d&&SKY[d.sky]?`<svg class="sky" viewBox="0 0 64 64" role="img" aria-label="${SKY[d.sky][0]}">${SKY[d.sky][1]}</svg>`:'';
   let h='';
-  if(fresh)h+=`<p class="wxn">Adesso al Faloria, 2235&nbsp;m <span class="wxv"><span><b>${num(n.t)}°</b></span>${Number.isFinite(n.wind)?`<span>vento <b>${n.wind} km/h</b></span>`:''}</span><small>Misura ARPAV non validata, ore ${new Date(n.at).toLocaleTimeString('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit'})}</small></p>`;
+  if(fresh)h+=`<p class="wxn">Adesso al Faloria, 2235&nbsp;m <span class="wxv"><span><b>${num(n.t)}°</b></span>${Number.isFinite(n.wind)?`<span>vento <b>${n.wind} km/h</b></span>`:''}</span><small>Misura automatica ARPAV, ore ${new Date(n.at).toLocaleTimeString('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit'})}</small></p>`;
   if(d){
     const t=[['min',d.min],['max',d.max]].filter(x=>Number.isFinite(x[1])).map(x=>`<span>${x[0]} <b>${x[1]}°</b></span>`).join('');
     h+=`<div class="wxf">${icon}<div><b>Previsione Dolomiti, 2000&nbsp;m</b><span class="wxv">${t||'<span>temperature non ancora previste</span>'}${d.wind?`<span>vento <b>${esc(d.wind)} km/h</b></span>`:''}</span>${d.prob?`<span>precipitazioni possibili: ${d.prob}%</span>`:''}<small>ARPAV, bollettino del ${esc(M.issued||'')}</small></div></div>`;
@@ -419,7 +419,7 @@ function conditions(){
     h+=card('Misure al Faloria, 2235&nbsp;m',(Date.now()-new Date(n.at)>3*3600e3?'<p><b>Attenzione: misura non recente.</b></p>':'')
       +row('Temperatura',num(n.t)+'°')+(has(n.wind)?row('Vento',n.wind+' km/h'+dir):'')+(has(n.hum)?row('Umidità',num(n.hum)+'%'):'')
       +(has(n.tmin)?row('Oggi finora, min e max',num(n.tmin)+'° / '+num(n.tmax)+'°'):'')+(has(n.wmax)?row('Vento massimo di oggi',n.wmax+' km/h'):'')
-      +(has(n.rain)?row('Precipitazioni di oggi',fh(n.rain)+' mm'):'')+`<small>Rilevate ${hm(n.at)}. Dati non validati; il vento è la media, non la raffica.</small>`)}
+      +(has(n.rain)?row('Precipitazioni di oggi',fh(n.rain)+' mm'):'')+`<small>Rilevate ${hm(n.at)}. Misure automatiche, non ancora controllate; il vento è la media, non la raffica.</small>`)}
   if(B){
     if(B.warning.length)h+=card('Avvisi',B.warning.map(t=>`<p>${esc(t)}</p>`).join(''));
     B.days.forEach(d=>{const x=M.days&&M.days[d.k],t=long(d.k);

@@ -37,7 +37,7 @@ jobs:
           }
           ok=0
           for i in $(seq 11); do
-            if update; then ok=1; else echo "::warning::giro $i non riuscito"; git rebase --abort 2>/dev/null; git reset -q --hard origin/main; fi
+            if update; then ok=1; else echo "::warning::giro $i non riuscito"; git rebase --abort 2>/dev/null || true; git reset -q --hard origin/main; fi
             [ "$i" -lt 11 ] && sleep 1800
           done
           [ "$ok" = 1 ]

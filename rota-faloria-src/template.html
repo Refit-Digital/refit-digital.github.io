@@ -328,6 +328,7 @@ function dayView(k){
     body=`<p class="note">${esc(source(k))}</p>${DN[k]?`<p class="note svc"><b><a class="nl" href="#note/${k}">Nota di servizio</a>.</b> ${esc(DN[k])}</p>`:''}
     <div class="bd"><span class="l">Raccolta rifiuti <b>${when}</b>:</span>${bn.length?'<span style="display:inline-flex;gap:6px">'+bn.map(b=>`<span class="bin ${BIN[b][0]}" title="${BIN[b][1]}" role="img" aria-label="${BIN[b][1]}">${b}</span>`).join('')+'</span>':'<span class="l">nessuna</span>'}</div>`
     +(EVE[fromKey(k).getDay()]?`<div class="bd"><span class="l">Biancheria sporca <b>${k===todayK()?'stasera':'la sera'}</b>:</span>${binHtml(EVE[fromKey(k).getDay()])}</div>`:'')
+    +(EVE[fromKey(next).getDay()]?`<div class="bd"><span class="l">Biancheria sporca <b>${when}</b> sera:</span>${binHtml(EVE[fromKey(next).getDay()])}</div>`:'')
     +sec('m','Mattina',`${g.m.length} persone`,g.m)+sec('p','Pomeriggio',`${g.p.length} persone`,g.p)+sec('g','Giornata intera',`${g.g.length} persone`,g.g)+sec('x','Altro','',g.x)
     +(g.r.length?`<section class="grp r"><h3>Riposo<small>${g.r.length} persone</small></h3><div class="rest">${g.r.map(([p])=>name(p)).join('')}</div></section>`:'')
     +(g.n.length?`<p class="note">Senza turno sul foglio: ${g.n.map(p=>esc(p.name)).join(', ')}.</p>`:'');

@@ -15,7 +15,7 @@
 --bg:light-dark(#f4f7fa,#0b1620);--card:light-dark(#fff,#13212d);--ink:light-dark(#10202c,#e8eef3);--mut:light-dark(#566874,#93a4b1);--line:light-dark(#dde5eb,#233443);--acc:#0b7fab;--accink:#fff;
 --m:light-dark(#b8f1f6,#0f5560);--ml:light-dark(#9ccdfb,#1d4f86);--p:light-dark(#fff1a0,#5e5311);--pl:light-dark(#ffcf70,#7a5410);--g:light-dark(#bdeb82,#325a14);--r:light-dark(#ffcfca,#5e211e);--x:light-dark(#e3ddff,#3a3170);
 --r-cs:light-dark(#6d28d9,#b9a0ff);--r-mac:light-dark(#b45309,#f2a95c);--r-vet:light-dark(#0f766e,#5fd6c6);--r-sta:light-dark(#be185d,#ff90c0);
---b-s:#8d959b;--b-u:#6a4223;--b-c:#1f5fa8;--b-vl:#2c8a3c;--b-p:#f0c000}
+--b-s:#8d959b;--b-u:#6a4223;--b-c:#1f5fa8;--b-vl:#2c8a3c;--b-p:#f0c000;--b-a:#0e8f9e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -66,7 +66,7 @@ h1{font-size:clamp(34px,10vw,48px);text-transform:uppercase;margin:6px 0 18px;te
 .tile .lab{font:700 22px "Barlow Condensed";text-transform:uppercase;text-align:center}
 .bins{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
 .bin{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:28px;padding:0 6px;border-radius:7px 7px 10px 10px;font:700 15px "Barlow Condensed";color:#fff}
-.bin.s{background:var(--b-s)}.bin.u{background:var(--b-u)}.bin.c{background:var(--b-c)}.bin.vl{background:var(--b-vl)}.bin.p{background:var(--b-p);color:#2a2200}.bin.b{background:#fff;color:#1a2a36;box-shadow:inset 0 0 0 1.5px #8a99a5}
+.bin.s{background:var(--b-s)}.bin.u{background:var(--b-u)}.bin.c{background:var(--b-c)}.bin.vl{background:var(--b-vl)}.bin.p{background:var(--b-p);color:#2a2200}.bin.a{background:var(--b-a)}.bin.b{background:#fff;color:#1a2a36;box-shadow:inset 0 0 0 1.5px #8a99a5}
 .foot{margin-top:22px;text-align:center;color:var(--mut);font-size:14px}
 /* day view */
 .dh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}
@@ -124,6 +124,7 @@ li.nd{opacity:.55}
 .tw .wd{font:700 24px "Barlow Condensed";line-height:1}.tw .wd::first-letter{text-transform:uppercase}.tw .wd small{display:block;font:500 14px Barlow;color:var(--mut)}
 .tw .bins{justify-content:flex-start}
 .tw .none{color:var(--mut)}
+.tw .eve{display:flex;align-items:center;gap:6px;margin-top:6px;color:var(--mut);font-size:14px}
 .tw .badge{display:inline-block;margin-left:6px;font:600 13px Barlow;background:var(--acc);color:#fff;border-radius:10px;padding:1px 8px;vertical-align:middle}
 .legend{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px 4px;margin:0 0 10px}.legend>span{display:inline-flex;align-items:center;gap:5px;font-size:min(13.5px,3.5vw);white-space:nowrap}.legend .bin{min-width:24px;height:22px;padding:0 4px;font-size:13px;border-radius:5px 5px 8px 8px}
 .is-home .app{height:100dvh;display:flex;flex-direction:column;padding-top:14px;padding-bottom:10px}
@@ -222,8 +223,10 @@ const FIRST=DAYS[0],LAST=DAYS[DAYS.length-1];
 const ROLES={cs:'Capo servizio',mac:'Macchinisti',vet:'Agenti di vettura',sta:'Agenti di stazione'};
 const STD={M:['07:30–14:00','Mattina'],ML:['07:30–17:30','Mattina lunga'],P:['13:00–19:30','Pomeriggio'],PL:['17:00–02:00','Pomeriggio lungo'],G:['07:30–19:30','Giornata'],R:['','Riposo']};
 const OTH={VETT:'Vettura',VIS:'Visite',VT1:'Collaudo VT1',VT2:'Collaudo VT2',VT3:'Collaudo VT3',VT4:'Collaudo VT4',FORM:'Formazione',DPI:'Corso DPI',ABIL:'Abilitazione',DISP:'Disponibilità',CORSO:'Corso',MACC:'Macchina',MANDRES:'Mandres',CORTINA:'Cortina',FALORIA:'Faloria',CS:'Capo servizio',SCS:'Sostituto CS',D:'D'};
-const BIN={S:['s','Secco'],U:['u','Umido'],C:['c','Carta e cartone'],VL:['vl','Vetro e lattine'],P:['p','Plastica'],B:['b','Biancheria']};
-const ZC={1:['U','C','VL','P'],2:['S'],3:['U','C','P'],4:['S','VL'],5:['U','C','B'],6:['S','VL','P'],0:[]};
+const BIN={S:['s','Secco'],U:['u','Umido'],C:['c','Carta e cartone'],VL:['vl','Vetro e lattine'],P:['p','Plastica'],B:['b','Biancheria'],A:['a','Vuoti acqua']};
+const ZC={1:['U','C','VL','P'],2:['S','A'],3:['U','C','P'],4:['S','VL'],5:['U','C'],6:['S','VL','P'],0:[]};
+// biancheria sporca: si manda la sera del giorno stesso (lunedì e giovedì)
+const EVE={1:['B'],4:['B']};
 const WD=['dom','lun','mar','mer','gio','ven','sab'],WDL=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
 const MON=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 const MONL=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
@@ -324,6 +327,7 @@ function dayView(k){
     const when=(k===todayK()?'domani':'il giorno dopo')+', '+WDL[fromKey(next).getDay()];
     body=`<p class="note">${esc(source(k))}</p>${DN[k]?`<p class="note svc"><b><a class="nl" href="#note/${k}">Nota di servizio</a>.</b> ${esc(DN[k])}</p>`:''}
     <div class="bd"><span class="l">Raccolta rifiuti <b>${when}</b>:</span>${bn.length?'<span style="display:inline-flex;gap:6px">'+bn.map(b=>`<span class="bin ${BIN[b][0]}" title="${BIN[b][1]}" role="img" aria-label="${BIN[b][1]}">${b}</span>`).join('')+'</span>':'<span class="l">nessuna</span>'}</div>`
+    +(EVE[fromKey(k).getDay()]?`<div class="bd"><span class="l">Biancheria sporca <b>${k===todayK()?'stasera':'la sera'}</b>:</span>${binHtml(EVE[fromKey(k).getDay()])}</div>`:'')
     +sec('m','Mattina',`${g.m.length} persone`,g.m)+sec('p','Pomeriggio',`${g.p.length} persone`,g.p)+sec('g','Giornata intera',`${g.g.length} persone`,g.g)+sec('x','Altro','',g.x)
     +(g.r.length?`<section class="grp r"><h3>Riposo<small>${g.r.length} persone</small></h3><div class="rest">${g.r.map(([p])=>name(p)).join('')}</div></section>`:'')
     +(g.n.length?`<p class="note">Senza turno sul foglio: ${g.n.map(p=>esc(p.name)).join(', ')}.</p>`:'');
@@ -429,8 +433,9 @@ function trash(){
   const t=todayK(),tm=addDays(t,1),dm=fromKey(tm),mon=addDays(tm,-((dm.getDay()+6)%7));
   const items=[];for(let i=0;i<7;i++)items.push(addDays(mon,i));
   $('#view').innerHTML=bar('Raccolta')+`<p class="note">Raccolta utenze non domestiche, zona C. Domani è evidenziato.</p>
+  <p class="note">Biancheria sporca: lunedì e giovedì <b>sera</b>. Vuoti acqua: ogni martedì, giù in funivia, li ritira Cortina Bevande.</p>
   <div class="legend">${Object.keys(BIN).map(b=>`<span><span class="bin ${BIN[b][0]}">${b}</span>${BIN[b][1]}</span>`).join('')}</div>
-  <ul class="tw">${items.map(k=>{const d=fromKey(k),l=ZC[d.getDay()];return `<li class="${k===tm?'nx':''}"><div class="wd">${WDL[d.getDay()]}<small>${d.getDate()} ${MONS[d.getMonth()]}</small></div><div>${l.length?`<span class="bins">${l.map(b=>`<span class="bin ${BIN[b][0]}" title="${BIN[b][1]}">${b}</span>`).join('')}</span>`:'<span class="none">nessuna raccolta</span>'}${k===tm?'<span class="badge">domani</span>':''}</div></li>`}).join('')}</ul>`+sugg('Raccolta');
+  <ul class="tw">${items.map(k=>{const d=fromKey(k),l=ZC[d.getDay()],e=EVE[d.getDay()];return `<li class="${k===tm?'nx':''}"><div class="wd">${WDL[d.getDay()]}<small>${d.getDate()} ${MONS[d.getMonth()]}</small></div><div>${l.length?`<span class="bins">${l.map(b=>`<span class="bin ${BIN[b][0]}" title="${BIN[b][1]}">${b}</span>`).join('')}</span>`:'<span class="none">nessuna raccolta</span>'}${k===tm?'<span class="badge">domani</span>':''}${e?`<div class="eve">${binHtml(e)}sera</div>`:''}</div></li>`}).join('')}</ul>`+sugg('Raccolta');
 }
 function conditions(){
   const M=METEO||{},n=M.now,B=M.bulletin,num=v=>Math.round(v)+0,has=v=>Number.isFinite(v);

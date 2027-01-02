@@ -216,7 +216,7 @@ li.nd{opacity:.55}
 <script>
 function start(D){
 "use strict";
-// FILE_APPLICATO: 2026-12-29T06:44:01.450Z
+// FILE_APPLICATO: 2027-01-02T08:06:13.642Z
 const DAYS=D.days,P=D.people,DN=D.dn||{},IDX={};DAYS.forEach((d,i)=>IDX[d]=i);
 const FIRST=DAYS[0],LAST=DAYS[DAYS.length-1];
 const ROLES={cs:'Capo servizio',mac:'Macchinisti',vet:'Agenti di vettura',sta:'Agenti di stazione'};
@@ -260,6 +260,7 @@ function groups(k){
 }
 function nextShift(p,from){for(let i=IDX[from]!==undefined?IDX[from]:0;i<DAYS.length;i++){const v=p.s[i];if(v&&v[0]!=='R')return i}return -1}
 function source(k){
+  if(k>='2027-01-02')return 'Aggiornamento turni del 2 gennaio.';
   if(k>='2026-12-29')return 'Aggiornamento turni del 29 dicembre.';
   if(k>='2026-12-28')return 'Aggiornamento turni del 28 dicembre.';
   if(k>'2026-12-25')return 'Aggiornamento turni del 26 dicembre.';
